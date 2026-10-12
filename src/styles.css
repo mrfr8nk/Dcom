@@ -152,6 +152,22 @@
 .math-graphic > div { border-left: 1px solid var(--glass-highlight); padding-left: 18px; }
 .math-graphic strong { display: block; font-size: 18px; font-family: var(--font-display); font-weight: 550; }
 .math-graphic small { color: var(--muted-foreground); font-size: 10px; }
+.visual-ai { background: color-mix(in oklch, var(--sky) 8%, var(--background)); }
+.visual-school { background: color-mix(in oklch, var(--primary) 7%, var(--background)); }
+.ai-graphic { display: flex; align-items: center; gap: 14px; }
+.ai-orb { width: 57px; height: 64px; border-radius: 50%; border: 1px solid var(--glass-highlight); background: var(--glass); backdrop-filter: blur(15px); display: grid; place-items: center; color: var(--sky); box-shadow: var(--glass-shadow); }
+.ai-lines { display: flex; flex-direction: column; gap: 8px; }
+.ai-lines i { width: 34px; border-top: 2px solid var(--sky); border-radius: 2px; opacity: .7; }
+.ai-lines i:nth-child(2) { width: 24px; opacity: .45; }
+.ai-lines i:nth-child(3) { width: 30px; opacity: .6; }
+.ai-card { width: 112px; padding: 13px; background: var(--glass); border: 1px solid var(--glass-highlight); border-radius: 6px; box-shadow: var(--glass-shadow); }
+.ai-card small { font-size: 8px; color: var(--muted-foreground); }
+.ai-card strong { display: block; font-size: 11px; color: var(--sky); margin-top: 5px; }
+.school-graphic { display: flex; align-items: center; gap: 18px; color: var(--primary); }
+.school-badge { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--glass-highlight); background: var(--glass); backdrop-filter: blur(15px); display: grid; place-items: center; box-shadow: var(--glass-shadow); }
+.school-graphic > div { border-left: 1px solid var(--glass-highlight); padding-left: 18px; }
+.school-graphic strong { display: block; font-size: 17px; font-family: var(--font-display); font-weight: 550; }
+.school-graphic small { color: var(--muted-foreground); font-size: 10px; }
 .project-copy { padding: 23px; }
 .project-topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .project-category { font-size: 9px; color: var(--muted-foreground); text-transform: uppercase; }
