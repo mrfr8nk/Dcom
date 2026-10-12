@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin, Code2, Terminal, Braces, Layers, Menu, X, Download, Globe, Bot, Wrench, Briefcase, Copy, Check, MessageCircle, Activity, Hexagon } from 'lucide-react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Wrench, Briefcase, Copy, Check, MessageCircle, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import glassArt from '@/assets/liquid-glass.jpg';
 
@@ -27,6 +27,12 @@ const github = 'https://github.com/mrfr8nk';
 const email = 'darrelmucheri@gmail.com';
 const linkedin = 'https://www.linkedin.com/in/darrell-mucheri-aa5969301';
 const resume = '/darrell-mucheri-resume.pdf';
+const skills = [
+  { name: 'JavaScript', level: 92 }, { name: 'TypeScript', level: 85 }, { name: 'Node.js', level: 88 },
+  { name: 'React', level: 82 }, { name: 'Python', level: 80 }, { name: 'HTML & CSS', level: 94 },
+  { name: 'Git & GitHub', level: 87 }, { name: 'WhatsApp automation (Baileys)', level: 90 },
+];
+const ticker = ['JavaScript', 'TypeScript', 'Node.js', 'React', 'Python', 'HTML & CSS', 'Git & GitHub', 'Baileys', 'Vite', 'Tailwind CSS', 'REST APIs', 'Automation'];
 const services = [
   { icon: Globe, title: 'Web development', text: 'Fast, responsive websites and web apps that look sharp and work everywhere.' },
   { icon: Bot, title: 'WhatsApp automation', text: 'Bots for OTPs, notifications and customer conversations, built on Baileys.' },
@@ -58,21 +64,25 @@ function Portfolio() {
   const [active, setActive] = useState('home');
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const reveals = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); reveals.unobserve(entry.target); } }), { threshold: .1 });
     document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
     const sections = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); }), { rootMargin: '-15% 0px -60% 0px' });
     document.querySelectorAll('main > section[id]').forEach(el => sections.observe(el));
-    return () => { reveals.disconnect(); sections.disconnect(); };
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { reveals.disconnect(); sections.disconnect(); window.removeEventListener('scroll', onScroll); };
   }, []);
   async function copyEmail() {
     try { await navigator.clipboard.writeText(email); setCopied(true); setCopyError(false); window.setTimeout(() => setCopied(false), 3000); }
     catch { setCopyError(true); }
   }
   return <>
-    <header className="nav-wrap"><div className="navbar shell">
+    <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}><div className="navbar shell">
       <a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a>
-      <nav className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'services', 'experience', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
+      <nav className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'services', 'skills', 'experience', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
       <Button asChild variant="glass" className="nav-contact"><a href={`mailto:${email}`}>Let’s talk <ArrowUpRight size={14} /></a></Button>
       <Button variant="glass" size="icon" className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
     </div></header>
@@ -90,16 +100,26 @@ function Portfolio() {
         <div className="floating-note"><Code2 size={23} /><div><strong>Always learning. Always shipping.</strong><span>From Harare, with curiosity.</span></div></div>
         <div className="hero-bottom shell"><p><MapPin size={12} /> Harare, Zimbabwe <span>·</span> Building beyond borders</p><a className="scroll-link" href="#work">A little further down <ArrowDown size={13} /></a></div>
       </section>
-      <div className="tech-strip"><div className="tech-inner shell"><p className="tech-label">MY EVERYDAY<br /> BUILDING BLOCKS</p><div className="tech-list"><span className="tech-item"><span className="letter-icon">JS</span>JavaScript</span><span className="tech-item"><span className="letter-icon">TS</span>TypeScript</span><span className="tech-item"><Hexagon />Node.js</span><span className="tech-item"><Terminal />Python</span><span className="tech-item"><Braces />HTML & CSS</span><span className="tech-item"><Github />Git & GitHub</span></div></div></div>
+      <div className="tech-strip" aria-label="Technologies I work with"><div className="marquee"><div className="marquee-track">{[...ticker, ...ticker].map((item, i) => <span key={i} className="marquee-item"><span className="brand-symbol">✳</span>{item}</span>)}</div></div></div>
       <section id="work" className="section shell">
         <div className="section-heading reveal"><div><div className="eyebrow">SELECTED WORK</div><h2>A few things I’ve built.</h2><p>Ideas turned into code. Code turned into something useful.</p></div><a href={`${github}?tab=repositories`} className="text-link" target="_blank" rel="noreferrer">All projects on GitHub <ArrowUpRight size={15} /></a></div>
         <div className="project-grid">{projects.map(project => <a key={project.repo} className="project-card reveal" href={`${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}><ProjectVisual type={project.visual} /><div className="project-copy"><div className="project-topline"><span className="project-category">{project.category}</span><ArrowUpRight size={16} className="text-muted-foreground" /></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></a>)}</div>
       </section>
       <section id="services" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">WHAT I DO</div><h2>How I can help.</h2><p>From idea to shipped product, with care at every step.</p></div></div><div className="service-grid">{services.map(({ icon: Icon, title, text }) => <div key={title} className="service-card reveal"><span className="service-icon"><Icon size={20} /></span><h3>{title}</h3><p>{text}</p></div>)}</div></section>
+      <section id="skills" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">TECH STACK & SKILLS</div><h2>What I build with.</h2><p>The tools I reach for every day — and how deep the toolbox goes.</p></div></div><div className="skills-grid">{skills.map((skill, i) => <div key={skill.name} className="skill-card reveal" style={{ transitionDelay: `${i * 60}ms` }}><div className="skill-top"><span className="skill-name">{skill.name}</span><span className="skill-pct">{skill.level}%</span></div><div className="skill-track"><div className="skill-fill" style={{ '--level': `${skill.level}%` } as CSSProperties} /></div></div>)}</div></section>
       <section id="experience" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">EXPERIENCE</div><h2>Where I’ve been building.</h2><p>A short timeline. The full story is in my résumé.</p></div><Button asChild variant="mint"><a href={resume} download>Download résumé <Download /></a></Button></div><ol className="timeline">{experience.map(item => <li key={item.org} className="timeline-item reveal"><span className="timeline-when">{item.when}</span><div><h3><Briefcase size={15} /> {item.role} <span>· {item.org}</span></h3><p>{item.text}</p></div></li>)}</ol></section>
       <section id="about" className="section about-section"><div className="shell about-layout"><div className="about-heading reveal"><div className="eyebrow">BEYOND THE CODE</div><h2>Driven by curiosity.<br />Built on <span>possibility.</span></h2></div><div className="about-copy reveal"><p>I’m Darrell, a software developer based in <strong>Harare, Zimbabwe</strong> and the founder of <a href="https://synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">Synapex Developers</a>. I’m fascinated by the why and how behind things — and even more excited to build what comes next.</p><p>My work spans web development, WhatsApp automation, and developer tools. Beyond the browser, I’m exploring Android development and machine learning, and helping grow the local tech community.</p><div className="about-facts"><div><strong>Synapex</strong><span>FOUNDER & DEVELOPER</span></div><div><strong>Hack Club</strong><span>CHITUNGWIZA ORGANISER · 2026</span></div><div><strong>Ghetto Coders</strong><span>ALUMNUS · 2025</span></div><div><strong>Always a student</strong><span>LEARNING THE WHY’S & HOW’S</span></div></div></div></div></section>
       <section id="contact" className="contact-section"><div className="shell contact-layout reveal"><div><div className="eyebrow">LET’S MAKE SOMETHING</div><h2>Good things start<br />with a conversation.</h2><p>A project, a collaboration, or just a hello. I’m all ears.</p></div><div><div className="contact-actions"><Button asChild variant="mint"><a href={`mailto:${email}`}>Say hello <ArrowUpRight /></a></Button><Button variant="glass" size="icon" className="rounded-full size-12" onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'} title={copied ? 'Email copied' : 'Copy email address'}>{copied ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copied ? 'Email address copied.' : copyError ? email : ''}</p></div></div></section>
     </main>
-    <footer className="footer shell"><span>© 2026 Darrell Mucheri</span><span>Made with intent. And a little curiosity.</span><div className="footer-links"><a className="text-link" href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={11} /></a><a className="text-link" href={resume} download>Résumé <Download size={11} /></a><a className="text-link" href="#home">Back to top <ArrowUpRight size={11} /></a></div></footer>
+    <footer className="site-footer">
+      <div className="shell footer-cta reveal"><h2>Have an idea?<br /><span>Let’s build it.</span></h2><Button asChild variant="mint"><a href={`mailto:${email}`}>Start a conversation <ArrowUpRight /></a></Button></div>
+      <div className="shell footer-grid">
+        <div className="footer-brand"><a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a><p>Software developer & founder of Synapex Developers — building thoughtful web experiences and useful tools from Harare, Zimbabwe.</p><div className="footer-socials"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15} /></a><a href="https://x.com/mrfr4nkofc" target="_blank" rel="noreferrer" aria-label="X"><X size={15} /></a><a href={`mailto:${email}`} aria-label="Email"><Mail size={16} /></a></div></div>
+        <nav className="footer-col" aria-label="Footer navigation"><h4>Explore</h4>{['work', 'services', 'skills', 'experience', 'about', 'contact'].map(s => <a key={s} href={`#${s}`}>{s.charAt(0).toUpperCase() + s.slice(1)}</a>)}</nav>
+        <div className="footer-col"><h4>Resources</h4><a href={resume} download>Download résumé</a><a href={`${github}?tab=repositories`} target="_blank" rel="noreferrer">All projects</a><a href="https://synapex.co.zw" target="_blank" rel="noreferrer">Synapex Developers</a></div>
+        <div className="footer-col"><h4>Get in touch</h4><a href={`mailto:${email}`}>{email}</a><span className="footer-meta"><MapPin size={12} /> Harare, Zimbabwe</span><span className="footer-meta"><span className="status-dot" /> Open to new projects</span></div>
+      </div>
+      <div className="shell footer-bottom"><span>© 2026 Darrell Mucheri. All rights reserved.</span><span>Made with intent. And a little curiosity.</span><a className="text-link" href="#home">Back to top <ArrowUpRight size={11} /></a></div>
+    </footer>
   </>;
 }
