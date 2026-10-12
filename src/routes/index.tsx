@@ -64,21 +64,25 @@ function Portfolio() {
   const [active, setActive] = useState('home');
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const reveals = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); reveals.unobserve(entry.target); } }), { threshold: .1 });
     document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
     const sections = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); }), { rootMargin: '-15% 0px -60% 0px' });
     document.querySelectorAll('main > section[id]').forEach(el => sections.observe(el));
-    return () => { reveals.disconnect(); sections.disconnect(); };
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { reveals.disconnect(); sections.disconnect(); window.removeEventListener('scroll', onScroll); };
   }, []);
   async function copyEmail() {
     try { await navigator.clipboard.writeText(email); setCopied(true); setCopyError(false); window.setTimeout(() => setCopied(false), 3000); }
     catch { setCopyError(true); }
   }
   return <>
-    <header className="nav-wrap"><div className="navbar shell">
+    <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}><div className="navbar shell">
       <a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a>
-      <nav className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'services', 'experience', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
+      <nav className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'services', 'skills', 'experience', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
       <Button asChild variant="glass" className="nav-contact"><a href={`mailto:${email}`}>Let’s talk <ArrowUpRight size={14} /></a></Button>
       <Button variant="glass" size="icon" className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
     </div></header>
