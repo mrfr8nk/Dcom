@@ -1,24 +1,24 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Wrench, Briefcase, Copy, Check, MessageCircle, Activity } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Wrench, Briefcase, Copy, Check, MessageCircle, Activity, Sparkles, GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import glassArt from '@/assets/liquid-glass.jpg';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'Darrell Mucheri — Developer, Builder & Curious Mind' },
-    { name: 'description', content: 'Explore the work of Darrell Mucheri: software developer, Synapex founder, and curious mind building web experiences and automation in Harare, Zimbabwe.' },
-    { property: 'og:title', content: 'Darrell Mucheri — Developer & Builder' },
-    { property: 'og:description', content: 'Thoughtful web experiences, useful automation, and a little curiosity. Discover Darrell Mucheri’s projects and get in touch.' },
+    { title: 'Darrell Mucheri — Full-Stack Developer' },
+    { name: 'description', content: 'Darrell Mucheri is a full-stack developer and Synapex founder in Harare, Zimbabwe, building complete web systems, AI products and automation — from St. Mary’s High School to Fundo AI.' },
+    { property: 'og:title', content: 'Darrell Mucheri — Full-Stack Developer' },
+    { property: 'og:description', content: 'Complete web systems, AI products and automation, built end to end. See Darrell Mucheri’s work and get in touch.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { property: 'og:url', content: 'https://darrellmucheri.com/' },
     { property: 'og:image', content: 'https://darrellmucheri.com/og-image.jpg' },
     { name: 'twitter:image', content: 'https://darrellmucheri.com/og-image.jpg' },
-    { name: 'keywords', content: 'Darrell Mucheri, software developer Zimbabwe, Harare web developer, Synapex Developers, WhatsApp bot developer, portfolio' },
+    { name: 'keywords', content: 'Darrell Mucheri, full-stack developer Zimbabwe, Harare web developer, Synapex Developers, web applications, AI products, WhatsApp bot developer, portfolio' },
   ],
   links: [{ rel: 'canonical', href: 'https://darrellmucheri.com/' }],
-  scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Darrell Mucheri', url: 'https://darrellmucheri.com', image: 'https://darrellmucheri.com/og-image.jpg', jobTitle: 'Software Developer', email: 'mailto:darrelmucheri@gmail.com', worksFor: { '@type': 'Organization', name: 'Synapex Developers', url: 'https://synapex.co.zw' }, address: { '@type': 'PostalAddress', addressLocality: 'Harare', addressCountry: 'ZW' }, sameAs: ['https://github.com/mrfr8nk', 'https://www.linkedin.com/in/darrell-mucheri-aa5969301', 'https://x.com/mrfr4nkofc'], knowsAbout: ['JavaScript', 'TypeScript', 'Node.js', 'Python', 'Web development', 'WhatsApp automation'] }) }],
+  scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Darrell Mucheri', url: 'https://darrellmucheri.com', image: 'https://darrellmucheri.com/og-image.jpg', jobTitle: 'Full-Stack Developer', email: 'mailto:darrelmucheri@gmail.com', worksFor: { '@type': 'Organization', name: 'Synapex Developers', url: 'https://synapex.co.zw' }, address: { '@type': 'PostalAddress', addressLocality: 'Harare', addressCountry: 'ZW' }, sameAs: ['https://github.com/mrfr8nk', 'https://www.linkedin.com/in/darrell-mucheri-aa5969301', 'https://x.com/mrfr4nkofc'], knowsAbout: ['JavaScript', 'TypeScript', 'Node.js', 'React', 'Python', 'PostgreSQL', 'Full-stack web development', 'AI products', 'WhatsApp automation'] }) }],
   }),
   component: Portfolio,
 });
@@ -30,16 +30,16 @@ const resume = '/darrell-mucheri-resume.pdf';
 const skills = [
   { name: 'JavaScript', level: 92 }, { name: 'TypeScript', level: 85 }, { name: 'Node.js', level: 88 },
   { name: 'React', level: 82 }, { name: 'Python', level: 80 }, { name: 'HTML & CSS', level: 94 },
-  { name: 'Git & GitHub', level: 87 }, { name: 'WhatsApp automation (Baileys)', level: 90 },
+  { name: 'Git & GitHub', level: 87 }, { name: 'Databases & APIs', level: 84 }, { name: 'AI integration', level: 82 }, { name: 'WhatsApp automation (Baileys)', level: 90 },
 ];
-const ticker = ['JavaScript', 'TypeScript', 'Node.js', 'React', 'Python', 'HTML & CSS', 'Git & GitHub', 'Baileys', 'Vite', 'Tailwind CSS', 'REST APIs', 'Automation'];
+const ticker = ['JavaScript', 'TypeScript', 'Node.js', 'React', 'Python', 'HTML & CSS', 'PostgreSQL', 'REST APIs', 'Git & GitHub', 'Baileys', 'AI / LLMs', 'Vite', 'Tailwind CSS', 'Deployment', 'Automation'];
 const services = [
-  { icon: Globe, title: 'Web development', text: 'Fast, responsive websites and web apps that look sharp and work everywhere.' },
-  { icon: Bot, title: 'WhatsApp automation', text: 'Bots for OTPs, notifications and customer conversations, built on Baileys.' },
-  { icon: Wrench, title: 'Developer tools', text: 'Small, reliable utilities that keep deployments online and workflows smooth.' },
+  { icon: Globe, title: 'Full-stack web apps', text: 'Complete products — front end, back end, database and deployment — designed, built and shipped end to end.' },
+  { icon: Briefcase, title: 'Systems for schools & business', text: 'Websites and management systems for real organisations, like St. Mary’s High School and Fundo AI.' },
+  { icon: Bot, title: 'Automation & AI tools', text: 'WhatsApp bots for OTPs, notifications and customer conversations, plus AI-powered products built on LLMs.' },
 ];
 const experience = [
-  { when: 'NOW', role: 'Founder & Developer', org: 'Synapex Developers', text: 'Building websites, automation and software for clients.' },
+  { when: 'NOW', role: 'Founder & Full-Stack Developer', org: 'Synapex Developers', text: 'Building complete systems, websites, AI tools and automation for clients.' },
   { when: '2026', role: 'Chitungwiza Organiser', org: 'Hack Club', text: 'Organising and supporting a community of young builders.' },
   { when: '2025', role: 'Alumnus', org: 'Ghetto Coders', text: 'Completed a hands-on software development programme.' },
 ];
