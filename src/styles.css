@@ -125,7 +125,7 @@
 .bot-connection { width: 30px; border-top: 1px dashed var(--primary); }
 .otp-node { width: 98px; height: 65px; padding: 13px; background: var(--glass); border: 1px solid var(--glass-highlight); border-radius: 6px; box-shadow: var(--glass-shadow); }
 .otp-node small { font-size: 8px; color: var(--muted-foreground); }
-.otp-node strong { display: block; font: 17px monospace; color: var(--primary); margin-top: 5px; }
+.otp-node strong { display: block; font: 13px monospace; color: var(--primary); margin-top: 5px; white-space: nowrap; }
 .ping-graphic { position: relative; width: 76%; }
 .ping-top { display: flex; align-items: center; justify-content: space-between; font: 10px monospace; color: var(--sky); margin-bottom: 15px; }
 .ping-bars { display: flex; align-items: end; gap: 4px; height: 65px; }
