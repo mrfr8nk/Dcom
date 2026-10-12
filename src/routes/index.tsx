@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin, Code2, Terminal, Braces, Layers, Menu, X, Download, Globe, Bot, Wrench, Briefcase, Copy, Check, MessageCircle, Activity, Hexagon } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Wrench, Briefcase, Copy, Check, MessageCircle, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import glassArt from '@/assets/liquid-glass.jpg';
 
