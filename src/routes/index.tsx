@@ -27,6 +27,12 @@ const github = 'https://github.com/mrfr8nk';
 const email = 'darrelmucheri@gmail.com';
 const linkedin = 'https://www.linkedin.com/in/darrell-mucheri-aa5969301';
 const resume = '/darrell-mucheri-resume.pdf';
+const skills = [
+  { name: 'JavaScript', level: 92 }, { name: 'TypeScript', level: 85 }, { name: 'Node.js', level: 88 },
+  { name: 'React', level: 82 }, { name: 'Python', level: 80 }, { name: 'HTML & CSS', level: 94 },
+  { name: 'Git & GitHub', level: 87 }, { name: 'WhatsApp automation (Baileys)', level: 90 },
+];
+const ticker = ['JavaScript', 'TypeScript', 'Node.js', 'React', 'Python', 'HTML & CSS', 'Git & GitHub', 'Baileys', 'Vite', 'Tailwind CSS', 'REST APIs', 'Automation'];
 const services = [
   { icon: Globe, title: 'Web development', text: 'Fast, responsive websites and web apps that look sharp and work everywhere.' },
   { icon: Bot, title: 'WhatsApp automation', text: 'Bots for OTPs, notifications and customer conversations, built on Baileys.' },
