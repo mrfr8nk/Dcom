@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
 import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Briefcase, Copy, Check, MessageCircle, Activity, Sparkles, GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import glassArt from '@/assets/liquid-glass.jpg';
@@ -84,6 +84,21 @@ function Portfolio() {
     try { await navigator.clipboard.writeText(email); setCopied(true); setCopyError(false); window.setTimeout(() => setCopied(false), 3000); }
     catch { setCopyError(true); }
   }
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [formError, setFormError] = useState('');
+  const [formSent, setFormSent] = useState(false);
+  const updateForm = (key: 'name' | 'email' | 'message') => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setForm(f => ({ ...f, [key]: e.target.value })); setFormSent(false); };
+  function submitMessage(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const name = form.name.trim(), from = form.email.trim(), message = form.message.trim();
+    if (!name || !from || !message) { setFormError('Please fill in your name, email and message.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)) { setFormError('That email address doesn’t look right.'); return; }
+    setFormError('');
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${from})`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    setFormSent(true);
+  }
   return <>
     <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}><div className="navbar shell">
       <a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a>
@@ -114,7 +129,18 @@ function Portfolio() {
       <section id="skills" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">TECH STACK & SKILLS</div><h2>What I build with.</h2><p>The tools I reach for every day — and how deep the toolbox goes.</p></div></div><div className="skills-grid">{skills.map((skill, i) => <div key={skill.name} className="skill-card reveal" style={{ transitionDelay: `${i * 60}ms` }}><div className="skill-top"><span className="skill-name">{skill.name}</span><span className="skill-pct">{skill.level}%</span></div><div className="skill-track"><div className="skill-fill" style={{ '--level': `${skill.level}%` } as CSSProperties} /></div></div>)}</div></section>
       <section id="experience" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">EXPERIENCE</div><h2>Where I’ve been building.</h2><p>A short timeline. The full story is in my résumé.</p></div><Button asChild variant="mint"><a href={resume} download>Download résumé <Download /></a></Button></div><ol className="timeline">{experience.map(item => <li key={item.org} className="timeline-item reveal"><span className="timeline-when">{item.when}</span><div><h3><Briefcase size={15} /> {item.role} <span>· {item.org}</span></h3><p>{item.text}</p></div></li>)}</ol></section>
       <section id="about" className="section about-section"><div className="shell about-layout"><div className="about-heading reveal"><div className="eyebrow">BEYOND THE CODE</div><h2>Driven by curiosity.<br />Built on <span>possibility.</span></h2></div><div className="about-copy reveal"><p>I’m Darrell, a full-stack developer based in <strong>Harare, Zimbabwe</strong> and the founder of <a href="https://synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">Synapex Developers</a>. I’m fascinated by the why and how behind things — and even more excited to build what comes next.</p><p>My work is full-stack: complete systems for schools and businesses like <a href="https://stmarys.synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">St. Mary’s High School</a> and <a href="https://fundoai.synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">Fundo AI</a>, WhatsApp automation, and developer tools. Beyond the browser, I’m exploring Android development and machine learning, and helping grow the local tech community.</p><div className="about-facts"><div><strong>Synapex</strong><span>FOUNDER & DEVELOPER</span></div><div><strong>Hack Club</strong><span>CHITUNGWIZA ORGANISER · 2026</span></div><div><strong>Ghetto Coders</strong><span>ALUMNUS · 2025</span></div><div><strong>Always a student</strong><span>LEARNING THE WHY’S & HOW’S</span></div></div></div></div></section>
-      <section id="contact" className="contact-section"><div className="shell contact-layout reveal"><div><div className="eyebrow">LET’S MAKE SOMETHING</div><h2>Good things start<br />with a conversation.</h2><p>A project, a collaboration, or just a hello. I’m all ears.</p></div><div><div className="contact-actions"><Button asChild variant="mint"><a href={`mailto:${email}`}>Say hello <ArrowUpRight /></a></Button><Button variant="glass" size="icon" className="rounded-full size-12" onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'} title={copied ? 'Email copied' : 'Copy email address'}>{copied ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copied ? 'Email address copied.' : copyError ? email : ''}</p></div></div></section>
+      <section id="contact" className="contact-section"><div className="shell contact-layout reveal">
+        <div><div className="eyebrow">LET’S MAKE SOMETHING</div><h2>Good things start<br />with a conversation.</h2><p>A project, a collaboration, or just a hello. Tell me what you’re thinking — I’m all ears.</p><div className="contact-actions"><Button asChild variant="mint"><a href={`mailto:${email}`}>Say hello <ArrowUpRight /></a></Button><Button variant="glass" size="icon" className="rounded-full size-12" onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'} title={copied ? 'Email copied' : 'Copy email address'}>{copied ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copied ? 'Email address copied.' : copyError ? email : ''}</p></div>
+        <form className="contact-form" onSubmit={submitMessage} noValidate aria-label="Contact form">
+          <div className="form-row">
+            <label>Name<input type="text" name="name" value={form.name} maxLength={100} placeholder="Your name" onChange={updateForm('name')} required /></label>
+            <label>Email<input type="email" name="email" value={form.email} maxLength={255} placeholder="you@example.com" onChange={updateForm('email')} required /></label>
+          </div>
+          <label>Message<textarea name="message" rows={5} value={form.message} maxLength={1000} placeholder="What would you like to build?" onChange={updateForm('message')} required /></label>
+          {formError && <p className="form-status form-error" role="alert">{formError}</p>}
+          <div className="form-foot"><Button type="submit" variant="mint">Send message <ArrowUpRight /></Button><p className="form-status" role="status">{formSent ? 'Your email app opened with the message ready to send.' : ''}</p></div>
+        </form>
+      </div></section>
     </main>
     <footer className="site-footer">
       <div className="shell footer-cta reveal"><h2>Have an idea?<br /><span>Let’s build it.</span></h2><Button asChild variant="mint"><a href={`mailto:${email}`}>Start a conversation <ArrowUpRight /></a></Button></div>
