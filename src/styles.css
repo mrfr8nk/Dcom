@@ -263,7 +263,7 @@
   .about-layout { grid-template-columns: 1fr; gap: 30px; }
   .about-heading h2 { font-size: 35px; }
   .about-copy > p { font-size: 13px; }
-  .contact-layout { align-items: start; flex-direction: column; gap: 30px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 30px; }
   .contact-section { padding-block: 60px; }
   .contact-section h2 { font-size: 35px; }
   .contact-actions { gap: 10px; }
