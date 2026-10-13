@@ -10,6 +10,8 @@
 <!-- LOVABLE:END -->
 
 ## Portfolio architecture
-- Keep the portfolio as a single index route with anchored sections, since its work, biography, and contact form one continuous editorial page.
+- Keep the portfolio home as one index route with anchored sections; the blog lives at /blog and /blog/$slug so each post is crawlable, and the admin lives under _authenticated.
 - Define portfolio appearance and motion in the global design system, with shared Button variants for interactive controls, to keep glass effects consistent.
-- Use verified public profile information and static project data; outgoing links point to the original repositories rather than invented demos.
+- Projects, skills, designs, posts and the CV link come from Lovable Cloud tables, read publicly via server functions and edited only by the admin role; outgoing links point to original repositories or live sites, never invented demos.
+- Uploaded files go to the private media bucket and are served through the /media/* server route, because the workspace blocks public buckets.
+- Admin access is granted by a signup trigger to the owner's email only; roles live in user_roles.
