@@ -22,7 +22,7 @@ export const getSiteContent = createServerFn({ method: 'GET' }).handler(async ()
   const [projects, skills, designs, settings, posts] = await Promise.all([
     sb.from('projects').select('*').order('sort_order'),
     sb.from('skills').select('*').order('sort_order'),
-    sb.from('designs').select('*').order('sort_order').order('created_at', { ascending: false }),
+    sb.from('designs').select('*').eq('published', true).order('sort_order').order('created_at', { ascending: false }),
     sb.from('site_settings').select('key, value'),
     sb.from('posts').select('id, slug, title, excerpt, cover_url, published_at').eq('published', true).order('published_at', { ascending: false }).limit(3),
   ]);

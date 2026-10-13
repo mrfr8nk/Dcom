@@ -125,6 +125,15 @@ function DesignsPanel() {
     if (!confirm('Delete this design?')) return;
     await supabase.from('designs').delete().eq('id', id); load();
   }
+  async function patch(d: Design, p: Partial<Design>) {
+    const { error } = await supabase.from('designs').update(p).eq('id', d.id);
+    if (error) toast.error('Could not save.'); else load();
+  }
+  function rename(d: Design) {
+    const title = prompt('Title', d.title); if (title === null || !title.trim()) return;
+    const description = prompt('Short description', d.description) ?? d.description;
+    patch(d, { title: title.trim().slice(0, 120), description: description.slice(0, 300) });
+  }
   return <div className="admin-card">
     <h2>Logos, flyers & designs</h2>
     <form className="contact-form admin-form" onSubmit={add}>
@@ -136,7 +145,7 @@ function DesignsPanel() {
       <label>Image<input type="file" accept="image/*" onChange={e => setFile(e.target.files?.[0] ?? null)} required /></label>
       <Button type="submit" variant="mint" disabled={busy}><Plus /> {busy ? 'Uploading…' : 'Add design'}</Button>
     </form>
-    <div className="admin-thumbs">{items.map(d => <div key={d.id} className="admin-thumb"><img src={d.image_url} alt={d.title} loading="lazy" /><div><strong>{d.title}</strong><small>{d.category}</small></div><Button variant="glass" size="icon" aria-label={`Delete ${d.title}`} onClick={() => remove(d.id)}><Trash2 /></Button></div>)}</div>
+    <div className="admin-thumbs">{items.map(d => <div key={d.id} className="admin-thumb" style={{ opacity: d.published ? 1 : 0.5 }}><img src={d.image_url} alt={d.title} loading="lazy" /><div><strong>{d.title}</strong><small>{d.category} · {d.published ? 'Visible' : 'Hidden'}</small></div><div className="admin-head-actions"><Button variant="glass" size="sm" onClick={() => patch(d, { published: !d.published })}>{d.published ? 'Hide' : 'Show'}</Button><Button variant="glass" size="icon" aria-label={`Edit ${d.title}`} onClick={() => rename(d)}><Pencil /></Button><Button variant="glass" size="icon" aria-label={`Delete ${d.title}`} onClick={() => remove(d.id)}><Trash2 /></Button></div></div>)}</div>
     {!items.length && <p className="text-muted-foreground">No designs yet — add your first logo or flyer above.</p>}
   </div>;
 }
