@@ -1,0 +1,2 @@
+- [ ] Verify the redesigned skills section and hamburger menu.
+- [ ] Check and remove the Lovable icon appearing on shared links.
