@@ -85,7 +85,7 @@ function CvPanel() {
   useEffect(() => { supabase.from('site_settings').select('value').eq('key', 'resume_url').maybeSingle().then(({ data }) => setUrl(data?.value ?? '')); }, []);
   async function onFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
-    if (file.type !== 'application/pdf') return toast.error('Please choose a PDF file.');
+    if (file.type !== 'application/pdf') { toast.error('Please choose a PDF file.'); return; }
     setBusy(true);
     try {
       const newUrl = await uploadFile(file, 'cv');
@@ -111,7 +111,7 @@ function DesignsPanel() {
   useEffect(() => { load(); }, []);
   async function add(e: FormEvent) {
     e.preventDefault();
-    if (!file || !form.title.trim()) return toast.error('Add a title and an image.');
+    if (!file || !form.title.trim()) { toast.error('Add a title and an image.'); return; }
     setBusy(true);
     try {
       const image_url = await uploadFile(file, 'designs');
@@ -153,13 +153,13 @@ function BlogPanel() {
   async function save(e: FormEvent) {
     e.preventDefault(); if (!edit) return;
     const slug = slugify(edit.slug || edit.title);
-    if (!edit.title.trim() || !slug) return toast.error('Give the post a title.');
+    if (!edit.title.trim() || !slug) { toast.error('Give the post a title.'); return; }
     setBusy(true);
     const existing = posts.find(p => p.id === edit.id);
     const row = { title: edit.title.trim(), slug, excerpt: edit.excerpt, content: edit.content, cover_url: edit.cover_url || null, published: edit.published, published_at: edit.published ? (existing?.published_at ?? new Date().toISOString()) : null };
     const { error } = edit.id ? await supabase.from('posts').update(row).eq('id', edit.id) : await supabase.from('posts').insert(row);
     setBusy(false);
-    if (error) return toast.error(error.code === '23505' ? 'Another post already uses that link.' : 'Could not save the post.');
+    if (error) { toast.error(error.code === '23505' ? 'Another post already uses that link.' : 'Could not save the post.'); return; }
     toast.success(edit.published ? 'Post published.' : 'Draft saved.'); setEdit(null); load();
   }
   async function cover(e: ChangeEvent<HTMLInputElement>) {
@@ -200,7 +200,7 @@ function ProjectsPanel() {
     e.preventDefault(); if (!edit) return;
     const row = { name: edit.name.trim(), category: edit.category.toUpperCase(), description: edit.description, tags: edit.tags.split(',').map(t => t.trim()).filter(Boolean), url: edit.url.trim() || null, repo: edit.repo.trim() || null, visual: edit.visual, image_url: edit.image_url || null, sort_order: Number(edit.sort_order) || 0 };
     const { error } = edit.id ? await supabase.from('projects').update(row).eq('id', edit.id) : await supabase.from('projects').insert(row);
-    if (error) return toast.error('Could not save the project.');
+    if (error) { toast.error('Could not save the project.'); return; }
     toast.success('Project saved.'); setEdit(null); load();
   }
   async function image(e: ChangeEvent<HTMLInputElement>) {
@@ -229,7 +229,7 @@ const groups = ['Languages', 'Front end', 'Back end & data', 'Tools & automation
 
 function SkillsPanel() {
   const [items, setItems] = useState<Skill[]>([]);
-  const [draft, setDraft] = useState({ name: '', level: 80, group_title: groups[0], mark: '' });
+  const [draft, setDraft] = useState({ name: '', level: 80, group_title: 'Languages', mark: '' });
   const load = () => supabase.from('skills').select('*').order('sort_order').then(({ data }) => setItems(data ?? []));
   useEffect(() => { load(); }, []);
   async function update(s: Skill, patch: Partial<Skill>) {
@@ -240,7 +240,7 @@ function SkillsPanel() {
   async function add(e: FormEvent) {
     e.preventDefault(); if (!draft.name.trim()) return;
     const { error } = await supabase.from('skills').insert({ ...draft, name: draft.name.trim(), mark: draft.mark || draft.name.slice(0, 2), sort_order: items.length + 1 });
-    if (error) return toast.error('Could not add the skill.');
+    if (error) { toast.error('Could not add the skill.'); return; }
     setDraft({ ...draft, name: '', mark: '' }); load();
   }
   async function remove(id: string) { if (!confirm('Delete this skill?')) return; await supabase.from('skills').delete().eq('id', id); load(); }
