@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
-import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Briefcase, Copy, Check, MessageCircle, Activity, Sparkles, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Briefcase, Copy, Check, MessageCircle, Activity, Sparkles, GraduationCap, Database, Layers } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import glassArt from '@/assets/liquid-glass.jpg';
 
@@ -32,6 +32,13 @@ const skills = [
   { name: 'React', level: 82 }, { name: 'Python', level: 80 }, { name: 'HTML & CSS', level: 94 },
   { name: 'Git & GitHub', level: 87 }, { name: 'Databases & APIs', level: 84 }, { name: 'AI integration', level: 82 }, { name: 'WhatsApp automation (Baileys)', level: 90 },
 ];
+const skillGroups = [
+  { title: 'Languages', icon: Code2, tone: 'mint', names: ['JavaScript', 'TypeScript', 'Python'] },
+  { title: 'Front end', icon: Layers, tone: 'sky', names: ['React', 'HTML & CSS'] },
+  { title: 'Back end & data', icon: Database, tone: 'sky', names: ['Node.js', 'Databases & APIs'] },
+  { title: 'Tools & automation', icon: Bot, tone: 'lilac', names: ['Git & GitHub', 'AI integration', 'WhatsApp automation (Baileys)'] },
+];
+const skillMarks: Record<string, string> = { JavaScript: 'JS', TypeScript: 'TS', Python: 'Py', React: 'Re', 'HTML & CSS': '</>', 'Node.js': 'N', 'Databases & APIs': 'DB', 'Git & GitHub': 'Git', 'AI integration': 'AI', 'WhatsApp automation (Baileys)': 'WA' };
 const ticker = ['JavaScript', 'TypeScript', 'Node.js', 'React', 'Python', 'HTML & CSS', 'PostgreSQL', 'REST APIs', 'Git & GitHub', 'Baileys', 'AI / LLMs', 'Vite', 'Tailwind CSS', 'Deployment', 'Automation'];
 const services = [
   { icon: Globe, title: 'Full-stack web apps', text: 'Complete products — front end, back end, database and deployment — designed, built and shipped end to end.' },
@@ -71,6 +78,18 @@ function Portfolio() {
   const [copyError, setCopyError] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
+    if (!menuOpen) return;
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Element && !event.target.closest('.nav-wrap')) setMenuOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('pointerdown', dismiss); document.removeEventListener('keydown', escape); };
+  }, [menuOpen]);
+  useEffect(() => {
     const reveals = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); reveals.unobserve(entry.target); } }), { threshold: .1 });
     document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
     const sections = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); }), { rootMargin: '-15% 0px -60% 0px' });
@@ -102,9 +121,9 @@ function Portfolio() {
   return <>
     <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}><div className="navbar shell">
       <a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a>
-      <nav className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'services', 'skills', 'experience', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
+      <nav id="main-navigation" className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'services', 'skills', 'experience', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
       <Button asChild variant="glass" className="nav-contact"><a href={`mailto:${email}`}>Let’s talk <ArrowUpRight size={14} /></a></Button>
-      <Button variant="glass" size="icon" className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
+      <Button variant="glass" size="icon" className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
     </div></header>
     <main>
       <section id="home" className="hero">
@@ -126,7 +145,20 @@ function Portfolio() {
         <div className="project-grid">{projects.map((project, i) => <a key={project.name} className="project-card reveal" href={project.url ?? `${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name}`}><ProjectVisual type={project.visual} index={i} /><div className="project-copy"><div className="project-topline"><span className="project-category">{project.category}</span><ArrowUpRight size={16} className="text-muted-foreground" /></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></a>)}</div>
       </section>
       <section id="services" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">WHAT I DO</div><h2>How I can help.</h2><p>From idea to shipped product, with care at every step.</p></div></div><div className="service-grid">{services.map(({ icon: Icon, title, text }) => <div key={title} className="service-card reveal"><span className="service-icon"><Icon size={20} /></span><h3>{title}</h3><p>{text}</p></div>)}</div></section>
-      <section id="skills" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">TECH STACK & SKILLS</div><h2>What I build with.</h2><p>The tools I reach for every day — and how deep the toolbox goes.</p></div></div><div className="skills-grid">{skills.map((skill, i) => <div key={skill.name} className="skill-card reveal" style={{ transitionDelay: `${i * 60}ms` }}><div className="skill-top"><span className="skill-name">{skill.name}</span><span className="skill-pct">{skill.level}%</span></div><div className="skill-track"><div className="skill-fill" style={{ '--level': `${skill.level}%` } as CSSProperties} /></div></div>)}</div></section>
+      <section id="skills" className="section shell skills-section">
+        <div className="section-heading reveal"><div><div className="eyebrow">TECH STACK & SKILLS</div><h2>What I build with<span className="text-primary">.</span></h2><p>From the first interface to the last deployment.</p></div><span className="stack-signature"><Code2 size={16} /> End to end.</span></div>
+        <div className="skills-grid">{skillGroups.map(({ title, icon: Icon, tone, names }, groupIndex) => <div key={title} className={`skill-group skill-tone-${tone}`}>
+          <div className="skill-group-heading reveal"><span><Icon size={18} />{title}</span><small>0{groupIndex + 1}</small></div>
+          <div className="skill-rows">{names.map((name, i) => {
+            const skill = skills.find(item => item.name === name);
+            if (!skill) return null;
+            return <div key={name} className="skill-card reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+              <span className="skill-mark" aria-hidden="true">{skillMarks[name]}</span>
+              <div className="skill-detail"><div className="skill-top"><span className="skill-name">{name}</span><span className="skill-pct">{skill.level}<small>%</small></span></div><div className="skill-track" role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={skill.level}><div className="skill-fill" style={{ '--level': `${skill.level}%` } as CSSProperties} /></div></div>
+            </div>;
+          })}</div>
+        </div>)}</div>
+      </section>
       <section id="experience" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">EXPERIENCE</div><h2>Where I’ve been building.</h2><p>A short timeline. The full story is in my résumé.</p></div><Button asChild variant="mint"><a href={resume} download>Download résumé <Download /></a></Button></div><ol className="timeline">{experience.map(item => <li key={item.org} className="timeline-item reveal"><span className="timeline-when">{item.when}</span><div><h3><Briefcase size={15} /> {item.role} <span>· {item.org}</span></h3><p>{item.text}</p></div></li>)}</ol></section>
       <section id="about" className="section about-section"><div className="shell about-layout"><div className="about-heading reveal"><div className="eyebrow">BEYOND THE CODE</div><h2>Driven by curiosity.<br />Built on <span>possibility.</span></h2></div><div className="about-copy reveal"><p>I’m Darrell, a full-stack developer based in <strong>Harare, Zimbabwe</strong> and the founder of <a href="https://synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">Synapex Developers</a>. I’m fascinated by the why and how behind things — and even more excited to build what comes next.</p><p>My work is full-stack: complete systems for schools and businesses like <a href="https://stmarys.synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">St. Mary’s High School</a> and <a href="https://fundoai.synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">Fundo AI</a>, WhatsApp automation, and developer tools. Beyond the browser, I’m exploring Android development and machine learning, and helping grow the local tech community.</p><div className="about-facts"><div><strong>Synapex</strong><span>FOUNDER & DEVELOPER</span></div><div><strong>Hack Club</strong><span>CHITUNGWIZA ORGANISER · 2026</span></div><div><strong>Ghetto Coders</strong><span>ALUMNUS · 2025</span></div><div><strong>Always a student</strong><span>LEARNING THE WHY’S & HOW’S</span></div></div></div></div></section>
       <section id="contact" className="contact-section"><div className="shell contact-layout reveal">
