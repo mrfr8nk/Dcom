@@ -21,6 +21,7 @@ export type Database = {
           description: string
           id: string
           image_url: string
+          published: boolean
           sort_order: number
           title: string
         }
@@ -30,6 +31,7 @@ export type Database = {
           description?: string
           id?: string
           image_url: string
+          published?: boolean
           sort_order?: number
           title: string
         }
@@ -39,6 +41,7 @@ export type Database = {
           description?: string
           id?: string
           image_url?: string
+          published?: boolean
           sort_order?: number
           title?: string
         }
