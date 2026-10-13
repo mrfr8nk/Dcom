@@ -22,7 +22,7 @@ export const Route = createFileRoute('/blog/')({
   component: BlogIndex,
 });
 
-export const formatDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const formatDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
 function BlogIndex() {
   const { data: posts } = useSuspenseQuery(postsQuery);
