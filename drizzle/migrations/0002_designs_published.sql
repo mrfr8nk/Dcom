@@ -1,0 +1,1 @@
+ALTER TABLE public.designs ADD COLUMN published boolean NOT NULL DEFAULT true;
