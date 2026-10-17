@@ -56,6 +56,16 @@
   button,a { -webkit-tap-highlight-color: transparent; }
   ::selection { background: var(--primary); color: var(--primary-foreground); }
 }
+/* Ambient glass atmosphere */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(600px 420px at 12% -4%, oklch(.89 .105 163 / .07), transparent 65%),
+    radial-gradient(700px 500px at 92% 30%, oklch(.78 .11 225 / .06), transparent 65%),
+    radial-gradient(650px 480px at 25% 85%, oklch(.78 .09 300 / .05), transparent 65%);
+  animation: ambient-drift 26s ease-in-out infinite alternate; }
+@keyframes ambient-drift { from { opacity: .7; transform: translateY(0); } to { opacity: 1; transform: translateY(-30px); } }
+/* Scroll progress */
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 50; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--scroll-progress, 0)); background: linear-gradient(90deg, var(--primary), var(--sky)); box-shadow: 0 0 12px oklch(.89 .105 163 / .45); pointer-events: none; }
 .shell { max-width: 1240px; width: calc(100% - 112px); margin-inline: auto; }
 .glass-button { background: var(--glass); border: 1px solid var(--glass-highlight); box-shadow: var(--glass-shadow); backdrop-filter: blur(20px); transition: background .25s, transform .25s, border-color .25s; }
 .glass-button:hover { background: var(--secondary); border-color: var(--primary); transform: translateY(-2px); }
@@ -138,7 +148,9 @@
 .text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--muted-foreground); font-size: 12px; transition: color .2s; }
 .text-link:hover { color: var(--primary); }
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.project-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); transition: transform .4s, border-color .4s, box-shadow .4s; }
+.project-card { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: color-mix(in oklab, var(--card) 82%, transparent); backdrop-filter: blur(14px); transition: transform .4s, border-color .4s, box-shadow .4s; }
+.project-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, oklch(.96 .02 160 / .08) 48%, transparent 62%); transform: translateX(-120%); transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.project-card:hover::after { transform: translateX(120%); }
 .project-card:hover { transform: translateY(-7px); border-color: var(--glass-highlight); box-shadow: var(--glass-shadow); }
 .project-visual { height: 220px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--border); }
 .project-visual::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 32px 32px; opacity: .25; }
@@ -233,8 +245,8 @@
 .footer-col a:hover { color: var(--foreground); transform: translateX(3px); }
 .footer-meta { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 12px; }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 26px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 10px; }
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(6px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1), filter .9s cubic-bezier(.22,1,.36,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 .intro { animation: intro .9s ease-out both; }
 @keyframes intro { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes glass-drift { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.08) translateX(1%); } }
