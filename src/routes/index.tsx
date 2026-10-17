@@ -97,7 +97,11 @@ function Portfolio() {
     document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
     const sections = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); }), { rootMargin: '-15% 0px -60% 0px' });
     document.querySelectorAll('main > section[id]').forEach(el => sections.observe(el));
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty('--scroll-progress', max > 0 ? String(window.scrollY / max) : '0');
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { reveals.disconnect(); sections.disconnect(); window.removeEventListener('scroll', onScroll); };
@@ -122,6 +126,7 @@ function Portfolio() {
     setFormSent(true);
   }
   return <>
+    <div className="scroll-progress" aria-hidden="true" />
     <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}><div className="navbar shell">
       <a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a>
       <nav id="main-navigation" className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'designs', 'skills', 'blog', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
