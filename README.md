@@ -270,6 +270,7 @@ Render deployments and Lovable publishing are separate: changing this repository
 - [Render Node applications](https://render.com/docs/deploy-node-express-app)
 - [Render web services](https://render.com/docs/web-services)
 - [Render Node versions](https://render.com/docs/node-version)
+- [Render Bun support and versions](https://render.com/docs/bun-version)
 - [Render environment variables](https://render.com/docs/configure-environment-variables)
 - [Render custom domains](https://render.com/docs/custom-domains)
 - [Nitro Node deployment](https://nitro.build/deploy/node)
