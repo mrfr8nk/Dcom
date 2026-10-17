@@ -1,2 +1,3 @@
 - [x] Verify the redesigned skills section and hamburger menu.
 - [x] Check shared-link branding: the live custom domain already serves the DM favicon and glass sharing image; Lovable preview-link branding is platform-controlled.
+- [ ] Document the portfolio, one-service Render deployment, and self-hosting limitations.
