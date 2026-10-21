@@ -4,7 +4,7 @@ import { getSiteContent } from '@/lib/content.functions';
 import { useEffect, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
 import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Briefcase, Copy, Check, MessageCircle, Activity, Sparkles, GraduationCap, Database, Layers, Palette, PenLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import glassArt from '@/assets/liquid-glass.jpg';
+import glassArt from '@/assets/liquid-glass-blue.jpg';
 
 const siteQuery = queryOptions({ queryKey: ['site-content'], queryFn: () => getSiteContent() });
 
@@ -17,8 +17,6 @@ export const Route = createFileRoute('/')({
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { property: 'og:url', content: 'https://darrellmucheri.com/' },
-    { property: 'og:image', content: 'https://darrellmucheri.com/og-image.jpg' },
-    { name: 'twitter:image', content: 'https://darrellmucheri.com/og-image.jpg' },
     { name: 'keywords', content: 'Darrell Mucheri, full-stack developer Zimbabwe, Harare web developer, Synapex Developers, web applications, AI products, WhatsApp bot developer, portfolio' },
   ],
   links: [{ rel: 'canonical', href: 'https://darrellmucheri.com/' }],
@@ -32,11 +30,11 @@ const github = 'https://github.com/mrfr8nk';
 const email = 'darrelmucheri@gmail.com';
 const linkedin = 'https://www.linkedin.com/in/darrell-mucheri-aa5969301';
 const skillGroups = [
-  { title: 'Languages', icon: Code2, tone: 'mint', names: ['JavaScript', 'TypeScript', 'Python'] },
+  { title: 'Languages', icon: Code2, tone: 'blue', names: ['JavaScript', 'TypeScript', 'Python'] },
   { title: 'Front end', icon: Layers, tone: 'sky', names: ['React', 'HTML & CSS'] },
   { title: 'Back end & data', icon: Database, tone: 'sky', names: ['Node.js', 'Databases & APIs'] },
-  { title: 'Tools & automation', icon: Bot, tone: 'lilac', names: ['Git & GitHub', 'AI integration', 'WhatsApp automation (Baileys)'] },
-  { title: 'Graphic design', icon: Palette, tone: 'lilac', names: [] as string[] },
+  { title: 'Tools & automation', icon: Bot, tone: 'silver', names: ['Git & GitHub', 'AI integration', 'WhatsApp automation (Baileys)'] },
+  { title: 'Graphic design', icon: Palette, tone: 'silver', names: [] as string[] },
 ];
 const ticker = ['JavaScript', 'TypeScript', 'Node.js', 'React', 'Python', 'HTML & CSS', 'PostgreSQL', 'REST APIs', 'Git & GitHub', 'Baileys', 'AI / LLMs', 'Vite', 'Tailwind CSS', 'Deployment', 'Automation'];
 const services = [
@@ -128,20 +126,20 @@ function Portfolio() {
   return <>
     <div className="scroll-progress" aria-hidden="true" />
     <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`}><div className="navbar shell">
-      <a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a>
+      <a className="wordmark" href="#home" aria-label="Darrell home"><Code2 className="brand-symbol" aria-hidden="true" /> darrell<small>.</small></a>
       <nav id="main-navigation" className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">{['home', 'work', 'designs', 'skills', 'blog', 'about', 'contact'].map(section => <a key={section} href={`#${section}`} onClick={() => setMenuOpen(false)} className={active === section ? 'active' : ''}>{section.charAt(0).toUpperCase() + section.slice(1)}</a>)}</nav>
       <Button asChild variant="glass" className="nav-contact"><a href={`mailto:${email}`}>Let’s talk <ArrowUpRight size={14} /></a></Button>
       <Button variant="glass" size="icon" className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
     </div></header>
     <main>
       <section id="home" className="hero">
-        <img src={glassArt} width={1920} height={1088} alt="Sculptural flowing mint-green glass ribbon" className="hero-art" fetchPriority="high" />
+        <img src={glassArt} width={1920} height={1088} alt="Sculptural sky-blue liquid-glass ribbon with crystalline reflections" className="hero-art" fetchPriority="high" />
         <div className="hero-content shell intro">
           <div className="hero-kicker"><span className="status-dot" /> Curious mind. Constantly building.</div>
           <h1>Darrell<span>Mucheri.</span></h1>
-          <div className="hero-role">Full-Stack Developer <span className="role-sep">/</span> Builder <span className="role-sep">/</span> Curious human</div>
+          <div className="hero-role"><span>Full-Stack Developer</span><span className="role-sep">/</span><span>Synapex Founder</span></div>
           <p className="hero-description">Turning the “what if” into what’s next.<br />I design, build and ship complete systems — front end, back end and everything in between.</p>
-          <div className="hero-actions"><Button asChild variant="mint"><a href="#work">Explore my work <ArrowUpRight /></a></Button><Button asChild variant="glass"><a href={resume} download>Download résumé <Download /></a></Button></div>
+          <div className="hero-actions"><Button asChild variant="blue"><a href="#work">Explore my work <ArrowUpRight /></a></Button><Button asChild variant="glass"><a href={resume} download>Download résumé <Download /></a></Button></div>
           <div className="hero-socials"><a href={github} target="_blank" rel="noreferrer" aria-label="Darrell on GitHub" title="GitHub"><Github size={17} /></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="Darrell on LinkedIn" title="LinkedIn"><Linkedin size={16} /></a><a href={`mailto:${email}`} aria-label="Email Darrell" title="Email"><Mail size={17} /></a><span /><a href="https://x.com/mrfr4nkofc" target="_blank" rel="noreferrer" aria-label="Darrell on X" title="X"><X size={16} /></a></div>
         </div>
         <div className="floating-note"><Code2 size={23} /><div><strong>Always learning. Always shipping.</strong><span>From Harare, with curiosity.</span></div></div>
@@ -155,8 +153,8 @@ function Portfolio() {
       <section id="designs" className="section shell">
         <div className="section-heading reveal"><div><div className="eyebrow">GRAPHIC DESIGN</div><h2>Logos, flyers & brand work.</h2><p>Visual identities and print pieces I’ve designed for clients and communities.</p></div><span className="stack-signature"><PenLine size={16} /> Designed by hand.</span></div>
         {designs.length > 0 ? <>
-          <div className="design-filters reveal" role="tablist" aria-label="Filter designs">{designTypes.map(t => <button key={t} type="button" role="tab" aria-selected={designFilter === t} className={designFilter === t ? 'active' : ''} onClick={() => setDesignFilter(t)}>{t}</button>)}</div>
-          <div className="design-grid">{shownDesigns.map((d, i) => <button type="button" key={d.id} className="design-tile" style={{ animationDelay: `${(i % 8) * 60}ms` }} onClick={() => setLightbox(i)} aria-label={`Open ${d.title}`}><img src={d.image_url} alt={d.title} loading="lazy" /><span className="design-meta"><small>{d.category}</small><strong>{d.title}</strong></span></button>)}</div>
+          <div className="design-filters reveal" role="tablist" aria-label="Filter designs">{designTypes.map(t => <Button key={t} type="button" variant="glass" role="tab" aria-selected={designFilter === t} className={designFilter === t ? 'active' : ''} onClick={() => setDesignFilter(t)}>{t}</Button>)}</div>
+          <div className="design-grid">{shownDesigns.map((d, i) => <Button type="button" variant="ghost" key={d.id} className="design-tile" style={{ animationDelay: `${(i % 8) * 60}ms` }} onClick={() => setLightbox(i)} aria-label={`Open ${d.title}`}><img src={d.image_url} alt={d.title} loading="lazy" /><span className="design-meta"><small>{d.category}</small><strong>{d.title}</strong></span></Button>)}</div>
         </> : <div className="design-empty reveal"><Palette size={22} /><p>New logos and flyers are on the way.</p></div>}
       </section>
       <section id="services" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">WHAT I DO</div><h2>How I can help.</h2><p>From idea to shipped product, with care at every step.</p></div></div><div className="service-grid">{services.map(({ icon: Icon, title, text }) => <div key={title} className="service-card reveal"><span className="service-icon"><Icon size={20} /></span><h3>{title}</h3><p>{text}</p></div>)}</div></section>
@@ -173,14 +171,14 @@ function Portfolio() {
           })}</div>
         </div>)}</div>
       </section>
-      <section id="experience" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">EXPERIENCE</div><h2>Where I’ve been building.</h2><p>A short timeline. The full story is in my résumé.</p></div><Button asChild variant="mint"><a href={resume} download>Download résumé <Download /></a></Button></div><ol className="timeline">{experience.map(item => <li key={item.org} className="timeline-item reveal"><span className="timeline-when">{item.when}</span><div><h3><Briefcase size={15} /> {item.role} <span>· {item.org}</span></h3><p>{item.text}</p></div></li>)}</ol></section>
+      <section id="experience" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">EXPERIENCE</div><h2>Where I’ve been building.</h2><p>A short timeline. The full story is in my résumé.</p></div><Button asChild variant="blue"><a href={resume} download>Download résumé <Download /></a></Button></div><ol className="timeline">{experience.map(item => <li key={item.org} className="timeline-item reveal"><span className="timeline-when">{item.when}</span><div><h3><Briefcase size={15} /> {item.role} <span>· {item.org}</span></h3><p>{item.text}</p></div></li>)}</ol></section>
       <section id="blog" className="section shell">
         <div className="section-heading reveal"><div><div className="eyebrow">BLOG</div><h2>Notes from the build.</h2><p>Stories, lessons and ideas from the things I make.</p></div><Link to="/blog" className="text-link">All posts <ArrowUpRight size={15} /></Link></div>
         {posts.length > 0 ? <div className="blog-grid">{posts.map(p => <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="project-card blog-card reveal">{p.cover_url ? <img src={p.cover_url} alt="" className="blog-cover" loading="lazy" /> : <div className="blog-cover blog-cover-empty">✳</div>}<div className="project-copy"><div className="project-topline"><span className="project-category">{p.published_at ? new Date(p.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</span><ArrowUpRight size={16} /></div><h3>{p.title}</h3><p>{p.excerpt}</p></div></Link>)}</div> : <div className="design-empty reveal"><PenLine size={22} /><p>First posts coming soon.</p></div>}
       </section>
       <section id="about" className="section about-section"><div className="shell about-layout"><div className="about-heading reveal"><div className="eyebrow">BEYOND THE CODE</div><h2>Driven by curiosity.<br />Built on <span>possibility.</span></h2></div><div className="about-copy reveal"><p>I’m Darrell, a full-stack developer based in <strong>Harare, Zimbabwe</strong> and the founder of <a href="https://synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">Synapex Developers</a>. I’m fascinated by the why and how behind things — and even more excited to build what comes next.</p><p>My work is full-stack: complete systems for schools and businesses like <a href="https://stmarys.synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">St. Mary’s High School</a> and <a href="https://fundoai.synapex.co.zw" target="_blank" rel="noreferrer" className="text-primary">Fundo AI</a>, WhatsApp automation, and developer tools. Beyond the browser, I’m exploring Android development and machine learning, and helping grow the local tech community.</p><div className="about-facts"><div><strong>Synapex</strong><span>FOUNDER & DEVELOPER</span></div><div><strong>Hack Club</strong><span>CHITUNGWIZA ORGANISER · 2026</span></div><div><strong>Ghetto Coders</strong><span>ALUMNUS · 2025</span></div><div><strong>Always a student</strong><span>LEARNING THE WHY’S & HOW’S</span></div></div></div></div></section>
       <section id="contact" className="contact-section"><div className="shell contact-layout reveal">
-        <div><div className="eyebrow">LET’S MAKE SOMETHING</div><h2>Good things start<br />with a conversation.</h2><p>A project, a collaboration, or just a hello. Tell me what you’re thinking — I’m all ears.</p><div className="contact-actions"><Button asChild variant="mint"><a href={`mailto:${email}`}>Say hello <ArrowUpRight /></a></Button><Button variant="glass" size="icon" className="rounded-full size-12" onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'} title={copied ? 'Email copied' : 'Copy email address'}>{copied ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copied ? 'Email address copied.' : copyError ? email : ''}</p></div>
+        <div><div className="eyebrow">LET’S MAKE SOMETHING</div><h2>Good things start<br />with a conversation.</h2><p>A project, a collaboration, or just a hello. Tell me what you’re thinking — I’m all ears.</p><div className="contact-actions"><Button asChild variant="blue"><a href={`mailto:${email}`}>Say hello <ArrowUpRight /></a></Button><Button variant="glass" size="icon" className="rounded-full size-12" onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'} title={copied ? 'Email copied' : 'Copy email address'}>{copied ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copied ? 'Email address copied.' : copyError ? email : ''}</p></div>
         <form className="contact-form" onSubmit={submitMessage} noValidate aria-label="Contact form">
           <div className="form-row">
             <label>Name<input type="text" name="name" value={form.name} maxLength={100} placeholder="Your name" onChange={updateForm('name')} required /></label>
@@ -188,7 +186,7 @@ function Portfolio() {
           </div>
           <label>Message<textarea name="message" rows={5} value={form.message} maxLength={1000} placeholder="What would you like to build?" onChange={updateForm('message')} required /></label>
           {formError && <p className="form-status form-error" role="alert">{formError}</p>}
-          <div className="form-foot"><Button type="submit" variant="mint">Send message <ArrowUpRight /></Button><p className="form-status" role="status">{formSent ? 'Your email app opened with the message ready to send.' : ''}</p></div>
+          <div className="form-foot"><Button type="submit" variant="blue">Send message <ArrowUpRight /></Button><p className="form-status" role="status">{formSent ? 'Your email app opened with the message ready to send.' : ''}</p></div>
         </form>
       </div></section>
     {lightbox !== null && shownDesigns[lightbox] && <div className="lightbox" role="dialog" aria-modal="true" aria-label={shownDesigns[lightbox].title} onClick={() => setLightbox(null)}>
@@ -197,9 +195,9 @@ function Portfolio() {
     </div>}
     </main>
     <footer className="site-footer">
-      <div className="shell footer-cta reveal"><h2>Have an idea?<br /><span>Let’s build it.</span></h2><Button asChild variant="mint"><a href={`mailto:${email}`}>Start a conversation <ArrowUpRight /></a></Button></div>
+      <div className="shell footer-cta reveal"><h2>Have an idea?<br /><span>Let’s build it.</span></h2><Button asChild variant="blue"><a href={`mailto:${email}`}>Start a conversation <ArrowUpRight /></a></Button></div>
       <div className="shell footer-grid">
-        <div className="footer-brand"><a className="wordmark" href="#home" aria-label="Darrell home"><span className="brand-symbol">✳</span> darrell<small>.</small></a><p>Full-stack developer & founder of Synapex Developers — building complete systems, AI products and useful tools from Harare, Zimbabwe.</p><div className="footer-socials"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15} /></a><a href="https://x.com/mrfr4nkofc" target="_blank" rel="noreferrer" aria-label="X"><X size={15} /></a><a href={`mailto:${email}`} aria-label="Email"><Mail size={16} /></a></div></div>
+        <div className="footer-brand"><a className="wordmark" href="#home" aria-label="Darrell home"><Code2 className="brand-symbol" aria-hidden="true" /> darrell<small>.</small></a><p>Full-stack developer & founder of Synapex Developers — building complete systems, AI products and useful tools from Harare, Zimbabwe.</p><div className="footer-socials"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15} /></a><a href="https://x.com/mrfr4nkofc" target="_blank" rel="noreferrer" aria-label="X"><X size={15} /></a><a href={`mailto:${email}`} aria-label="Email"><Mail size={16} /></a></div></div>
         <nav className="footer-col" aria-label="Footer navigation"><h4>Explore</h4>{['work', 'designs', 'services', 'skills', 'experience', 'blog', 'about', 'contact'].map(s => <a key={s} href={`#${s}`}>{s.charAt(0).toUpperCase() + s.slice(1)}</a>)}</nav>
         <div className="footer-col"><h4>Resources</h4><a href={resume} download>Download résumé</a><Link to="/blog">Blog</Link><a href={`${github}?tab=repositories`} target="_blank" rel="noreferrer">All projects</a><a href="https://synapex.co.zw" target="_blank" rel="noreferrer">Synapex Developers</a></div>
         <div className="footer-col"><h4>Get in touch</h4><a href={`mailto:${email}`}>{email}</a><span className="footer-meta"><MapPin size={12} /> Harare, Zimbabwe</span><span className="footer-meta"><span className="status-dot" /> Open to new projects</span></div>
