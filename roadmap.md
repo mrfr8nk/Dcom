@@ -1,3 +1,5 @@
 - [x] Verify the redesigned skills section and hamburger menu.
 - [x] Check shared-link branding: the live custom domain already serves the DM favicon and glass sharing image; Lovable preview-link branding is platform-controlled.
 - [x] Document the portfolio, one-service Render deployment, and self-hosting limitations; actual Render deployment is not part of this request.
+- [x] Refresh the portfolio with a professional blue / sky-blue liquid-glass design, preserving content and functionality.
+- [x] Verify navigation, gallery, blog, contact controls and desktop / mobile appearance.
