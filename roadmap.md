@@ -3,3 +3,7 @@
 - [x] Document the portfolio, one-service Render deployment, and self-hosting limitations; actual Render deployment is not part of this request.
 - [x] Refresh the portfolio with a professional blue / sky-blue liquid-glass design, preserving content and functionality.
 - [x] Verify navigation, gallery, blog, contact controls and desktop / mobile appearance.
+- [ ] Move portfolio content and owner-only sign-in to MongoDB without losing existing content.
+- [ ] Replace media uploads and existing media links with the owner's CDN.
+- [ ] Add private configuration status in admin; never display saved credentials.
+- [ ] Verify the migration and document one-service deployment requirements.
