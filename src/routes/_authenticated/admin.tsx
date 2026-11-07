@@ -212,9 +212,12 @@ function ProjectsPanel() {
     if (error) { toast.error('Could not save the project.'); return; }
     toast.success('Project saved.'); setEdit(null); load();
   }
+  const [uploading, setUploading] = useState(false);
   async function image(e: ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]; if (!f || !edit) return;
-    try { setEdit({ ...edit, image_url: await uploadFile(f, 'projects') }); } catch { toast.error('Image upload failed.'); }
+    if (!f.type.startsWith('image/')) { toast.error('Please choose an image.'); return; }
+    setUploading(true);
+    try { setEdit({ ...edit, image_url: await uploadFile(f, 'projects') }); toast.success('Cover added — press Save.'); } catch { toast.error('Cover upload failed.'); } finally { setUploading(false); e.target.value = ''; }
   }
   async function remove(id: string) { if (!confirm('Delete this project?')) return; await supabase.from('projects').delete().eq('id', id); load(); }
   if (edit) return <div className="admin-card"><h2>{edit.id ? 'Edit project' : 'New project'}</h2>
@@ -224,13 +227,14 @@ function ProjectsPanel() {
       <label>Tags (comma separated)<input value={edit.tags} onChange={e => setEdit({ ...edit, tags: e.target.value })} /></label>
       <div className="form-row"><label>Live site link<input type="url" value={edit.url} onChange={e => setEdit({ ...edit, url: e.target.value })} placeholder="https://" /></label><label>GitHub repo name<input value={edit.repo} onChange={e => setEdit({ ...edit, repo: e.target.value })} placeholder="WA-OTP-BOT" /></label></div>
       <div className="form-row"><label>Card art<select value={edit.visual} onChange={e => setEdit({ ...edit, visual: e.target.value })}><option value="ai">AI</option><option value="school">School</option><option value="bot">Bot</option><option value="ping">Monitoring</option><option value="maths">Maths</option></select></label><label>Order<input type="number" value={edit.sort_order} onChange={e => setEdit({ ...edit, sort_order: Number(e.target.value) })} /></label></div>
-      <label>Screenshot (optional, replaces card art)<input type="file" accept="image/*" onChange={image} /></label>
-      {edit.image_url && <div className="admin-head-actions"><img src={edit.image_url} alt="" className="admin-cover" /><Button type="button" variant="glass" onClick={() => setEdit({ ...edit, image_url: null })}>Remove image</Button></div>}
-      <div className="admin-head-actions"><Button type="submit" variant="mint">Save</Button><Button type="button" variant="glass" onClick={() => setEdit(null)}>Cancel</Button></div>
+      <label>Cover image (optional, replaces card art)<input type="file" accept="image/*" onChange={image} disabled={uploading} /></label>
+      {uploading && <p className="text-muted-foreground">Uploading cover…</p>}
+      {edit.image_url && <div className="admin-head-actions"><img src={edit.image_url} alt="" className="admin-cover" /><Button type="button" variant="glass" onClick={() => setEdit({ ...edit, image_url: null })}>Remove cover</Button></div>}
+      <div className="admin-head-actions"><Button type="submit" variant="mint" disabled={uploading}>Save</Button><Button type="button" variant="glass" onClick={() => setEdit(null)}>Cancel</Button></div>
     </form></div>;
   return <div className="admin-card">
     <div className="admin-row-head"><h2>Projects</h2><Button variant="mint" onClick={() => setEdit({ ...emptyProject })}><Plus /> New project</Button></div>
-    <ul className="admin-list">{items.map(p => <li key={p.id}><div><strong>{p.name}</strong><small>{p.category}</small></div><div className="admin-head-actions"><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, name: p.name, category: p.category, description: p.description, tags: p.tags.join(', '), url: p.url ?? '', repo: p.repo ?? '', visual: p.visual, image_url: p.image_url, sort_order: p.sort_order })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>
+    <ul className="admin-list">{items.map(p => <li key={p.id}>{p.image_url && <img src={p.image_url} alt="" className="admin-cover" style={{ width: 64, height: 40, objectFit: 'cover' }} />}<div><strong>{p.name}</strong><small>{p.category}{p.image_url ? ' · Cover image' : ''}</small></div><div className="admin-head-actions"><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, name: p.name, category: p.category, description: p.description, tags: p.tags.join(', '), url: p.url ?? '', repo: p.repo ?? '', visual: p.visual, image_url: p.image_url, sort_order: p.sort_order })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>
   </div>;
 }
 
