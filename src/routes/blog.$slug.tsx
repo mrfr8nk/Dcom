@@ -12,9 +12,17 @@ export const Route = createFileRoute('/blog/$slug')({
     return { title: post.title, excerpt: post.excerpt, cover: post.cover_url };
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData) return { meta: [{ title: 'Post not found — Darrell Mucheri' }, { name: 'robots', content: 'noindex' }] };
+    if (!loaderData) return { meta: [
+      { title: 'Post not found — Darrell Mucheri' },
+      { name: 'description', content: 'This post is not available. Browse Darrell Mucheri’s latest build notes.' },
+      { property: 'og:title', content: 'Post not found — Darrell Mucheri' },
+      { property: 'og:description', content: 'Browse the latest build notes from Darrell Mucheri.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'robots', content: 'noindex' },
+    ] };
     const url = `https://darrellmucheri.com/blog/${params.slug}`;
-    const image = loaderData.cover ? `https://darrellmucheri.com${loaderData.cover}` : null;
+    const image = loaderData.cover?.startsWith('https://') ? loaderData.cover : null;
     return {
       meta: [
         { title: `${loaderData.title} — Darrell Mucheri` },

@@ -9,6 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        studio: "studio-button text-primary-foreground",
         glass: "glass-button text-foreground",
         blue: "blue-button text-primary-foreground",
         mint: "mint-button bg-primary text-primary-foreground",
