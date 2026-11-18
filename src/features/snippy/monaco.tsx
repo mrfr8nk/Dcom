@@ -1,0 +1,12 @@
+import { useEffect,useState } from 'react';
+import type { OnMount } from '@monaco-editor/react';
+import { useSnippy } from './context';
+
+export default function CodeEditor({value,language,onChange,readOnly=false,original}:{value:string;language:string;onChange?:(value:string)=>void;readOnly?:boolean;original?:string}) {
+ const [ready,setReady]=useState(false);const [Editor,setEditor]=useState<typeof import('@monaco-editor/react')['default']|null>(null);const [Diff,setDiff]=useState<typeof import('@monaco-editor/react')['DiffEditor']|null>(null);const {theme}=useSnippy();
+ useEffect(()=>{let active=true;(async()=>{const monaco=await import('monaco-editor');const [{default:editor,DiffEditor,loader},{default:EditorWorker},{default:TsWorker},{default:JsonWorker},{default:CssWorker},{default:HtmlWorker}]=await Promise.all([import('@monaco-editor/react'),import('monaco-editor/editor/editor.worker.js?worker'),import('monaco-editor/language/typescript/ts.worker.js?worker'),import('monaco-editor/language/json/json.worker.js?worker'),import('monaco-editor/language/css/css.worker.js?worker'),import('monaco-editor/language/html/html.worker.js?worker')]);self.MonacoEnvironment={getWorker:(_id,label)=>label==='typescript'||label==='javascript'?new TsWorker():label==='json'?new JsonWorker():['css','scss','less'].includes(label)?new CssWorker():['html','handlebars','razor'].includes(label)?new HtmlWorker():new EditorWorker()};loader.config({monaco});if(active){setEditor(()=>editor);setDiff(()=>DiffEditor);setReady(true);}})();return()=>{active=false;};},[]);
+ const mount:OnMount=(editor)=>{editor.layout();};
+ if(!ready||!Editor)return <div className="snippy-editor-loading">Loading editor…</div>;
+ if(original!==undefined&&Diff)return <Diff height="580px" original={original} modified={value} language={language} theme={theme==='dark'?'vs-dark':'light'} options={{readOnly:true,renderSideBySide:true,minimap:{enabled:false}}}/>;
+ return <Editor height="580px" language={language} value={value} theme={theme==='dark'?'vs-dark':'light'} onMount={mount} onChange={v=>onChange?.(v??'')} options={{readOnly,minimap:{enabled:false},fontSize:13,lineHeight:23,padding:{top:20},scrollBeyondLastLine:false,automaticLayout:true,wordWrap:'on'}}/>;
+}

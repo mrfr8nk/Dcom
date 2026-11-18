@@ -133,7 +133,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteEffects />
+      {!pathname.startsWith('/snippy') && <SiteEffects />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div key={pathname} className="route-stage"><Outlet /></div>
       <Toaster />

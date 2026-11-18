@@ -12,12 +12,30 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as SnippyRouteImport } from './routes/snippy'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as MediaSplatRouteImport } from './routes/media.$'
 import { Route as ProjectIndexRouteImport } from './routes/project.index'
 import { Route as ProjectProjectIdRouteImport } from './routes/project.$projectId'
+import { Route as SnippyIndexRouteImport } from './routes/snippy.index'
+import { Route as SnippyAdminRouteImport } from './routes/snippy.admin'
+import { Route as SnippyCollectionsRouteImport } from './routes/snippy.collections'
+import { Route as SnippyDashboardRouteImport } from './routes/snippy.dashboard'
+import { Route as SnippyDeveloperRouteImport } from './routes/snippy.developer'
+import { Route as SnippyExploreRouteImport } from './routes/snippy.explore'
+import { Route as SnippyLoginRouteImport } from './routes/snippy.login'
+import { Route as SnippyNewRouteImport } from './routes/snippy.new'
+import { Route as SnippyRegisterRouteImport } from './routes/snippy.register'
+import { Route as SnippySettingsRouteImport } from './routes/snippy.settings'
+import { Route as SnippyCollectionsCollectionIdRouteImport } from './routes/snippy.collections_.$collectionId'
+import { Route as SnippyEmbedSnippetIdRouteImport } from './routes/snippy.embed.$snippetId'
+import { Route as SnippyProfileUsernameRouteImport } from './routes/snippy.profile.$username'
+import { Route as SnippyRawSplatRouteImport } from './routes/snippy.raw.$'
+import { Route as SnippySSnippetIdRouteImport } from './routes/snippy.s.$snippetId'
+import { Route as SnippySSnippetIdEditRouteImport } from './routes/snippy.s.$snippetId_.edit'
+import { Route as SnippySSnippetIdHistoryRouteImport } from './routes/snippy.s.$snippetId_.history'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,6 +49,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnippyRoute = SnippyRouteImport.update({
+  id: '/snippy',
+  path: '/snippy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -63,16 +86,120 @@ const ProjectProjectIdRoute = ProjectProjectIdRouteImport.update({
   path: '/project/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SnippyIndexRoute = SnippyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyAdminRoute = SnippyAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyCollectionsRoute = SnippyCollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyDashboardRoute = SnippyDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyDeveloperRoute = SnippyDeveloperRouteImport.update({
+  id: '/developer',
+  path: '/developer',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyExploreRoute = SnippyExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyLoginRoute = SnippyLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyNewRoute = SnippyNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyRegisterRoute = SnippyRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippySettingsRoute = SnippySettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyCollectionsCollectionIdRoute =
+  SnippyCollectionsCollectionIdRouteImport.update({
+    id: '/collections_/$collectionId',
+    path: '/collections/$collectionId',
+    getParentRoute: () => SnippyRoute,
+  } as any)
+const SnippyEmbedSnippetIdRoute = SnippyEmbedSnippetIdRouteImport.update({
+  id: '/embed/$snippetId',
+  path: '/embed/$snippetId',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyProfileUsernameRoute = SnippyProfileUsernameRouteImport.update({
+  id: '/profile/$username',
+  path: '/profile/$username',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippyRawSplatRoute = SnippyRawSplatRouteImport.update({
+  id: '/raw/$',
+  path: '/raw/$',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippySSnippetIdRoute = SnippySSnippetIdRouteImport.update({
+  id: '/s/$snippetId',
+  path: '/s/$snippetId',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippySSnippetIdEditRoute = SnippySSnippetIdEditRouteImport.update({
+  id: '/s/$snippetId_/edit',
+  path: '/s/$snippetId/edit',
+  getParentRoute: () => SnippyRoute,
+} as any)
+const SnippySSnippetIdHistoryRoute = SnippySSnippetIdHistoryRouteImport.update({
+  id: '/s/$snippetId_/history',
+  path: '/s/$snippetId/history',
+  getParentRoute: () => SnippyRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/snippy': typeof SnippyRouteWithChildren
   '/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/media/$': typeof MediaSplatRoute
   '/project/$projectId': typeof ProjectProjectIdRoute
+  '/snippy/admin': typeof SnippyAdminRoute
+  '/snippy/collections': typeof SnippyCollectionsRoute
+  '/snippy/dashboard': typeof SnippyDashboardRoute
+  '/snippy/developer': typeof SnippyDeveloperRoute
+  '/snippy/explore': typeof SnippyExploreRoute
+  '/snippy/login': typeof SnippyLoginRoute
+  '/snippy/new': typeof SnippyNewRoute
+  '/snippy/register': typeof SnippyRegisterRoute
+  '/snippy/settings': typeof SnippySettingsRoute
   '/blog/': typeof BlogIndexRoute
   '/project/': typeof ProjectIndexRoute
+  '/snippy/': typeof SnippyIndexRoute
+  '/snippy/collections/$collectionId': typeof SnippyCollectionsCollectionIdRoute
+  '/snippy/embed/$snippetId': typeof SnippyEmbedSnippetIdRoute
+  '/snippy/profile/$username': typeof SnippyProfileUsernameRoute
+  '/snippy/raw/$': typeof SnippyRawSplatRoute
+  '/snippy/s/$snippetId': typeof SnippySSnippetIdRoute
+  '/snippy/s/$snippetId/edit': typeof SnippySSnippetIdEditRoute
+  '/snippy/s/$snippetId/history': typeof SnippySSnippetIdHistoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -81,32 +208,85 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/media/$': typeof MediaSplatRoute
   '/project/$projectId': typeof ProjectProjectIdRoute
+  '/snippy/admin': typeof SnippyAdminRoute
+  '/snippy/collections': typeof SnippyCollectionsRoute
+  '/snippy/dashboard': typeof SnippyDashboardRoute
+  '/snippy/developer': typeof SnippyDeveloperRoute
+  '/snippy/explore': typeof SnippyExploreRoute
+  '/snippy/login': typeof SnippyLoginRoute
+  '/snippy/new': typeof SnippyNewRoute
+  '/snippy/register': typeof SnippyRegisterRoute
+  '/snippy/settings': typeof SnippySettingsRoute
   '/blog': typeof BlogIndexRoute
   '/project': typeof ProjectIndexRoute
+  '/snippy': typeof SnippyIndexRoute
+  '/snippy/collections/$collectionId': typeof SnippyCollectionsCollectionIdRoute
+  '/snippy/embed/$snippetId': typeof SnippyEmbedSnippetIdRoute
+  '/snippy/profile/$username': typeof SnippyProfileUsernameRoute
+  '/snippy/raw/$': typeof SnippyRawSplatRoute
+  '/snippy/s/$snippetId': typeof SnippySSnippetIdRoute
+  '/snippy/s/$snippetId/edit': typeof SnippySSnippetIdEditRoute
+  '/snippy/s/$snippetId/history': typeof SnippySSnippetIdHistoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/snippy': typeof SnippyRouteWithChildren
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/media/$': typeof MediaSplatRoute
   '/project/$projectId': typeof ProjectProjectIdRoute
+  '/snippy/admin': typeof SnippyAdminRoute
+  '/snippy/collections': typeof SnippyCollectionsRoute
+  '/snippy/dashboard': typeof SnippyDashboardRoute
+  '/snippy/developer': typeof SnippyDeveloperRoute
+  '/snippy/explore': typeof SnippyExploreRoute
+  '/snippy/login': typeof SnippyLoginRoute
+  '/snippy/new': typeof SnippyNewRoute
+  '/snippy/register': typeof SnippyRegisterRoute
+  '/snippy/settings': typeof SnippySettingsRoute
   '/blog/': typeof BlogIndexRoute
   '/project/': typeof ProjectIndexRoute
+  '/snippy/': typeof SnippyIndexRoute
+  '/snippy/collections_/$collectionId': typeof SnippyCollectionsCollectionIdRoute
+  '/snippy/embed/$snippetId': typeof SnippyEmbedSnippetIdRoute
+  '/snippy/profile/$username': typeof SnippyProfileUsernameRoute
+  '/snippy/raw/$': typeof SnippyRawSplatRoute
+  '/snippy/s/$snippetId': typeof SnippySSnippetIdRoute
+  '/snippy/s/$snippetId_/edit': typeof SnippySSnippetIdEditRoute
+  '/snippy/s/$snippetId_/history': typeof SnippySSnippetIdHistoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/snippy'
     | '/admin'
     | '/blog/$slug'
     | '/media/$'
     | '/project/$projectId'
+    | '/snippy/admin'
+    | '/snippy/collections'
+    | '/snippy/dashboard'
+    | '/snippy/developer'
+    | '/snippy/explore'
+    | '/snippy/login'
+    | '/snippy/new'
+    | '/snippy/register'
+    | '/snippy/settings'
     | '/blog/'
     | '/project/'
+    | '/snippy/'
+    | '/snippy/collections/$collectionId'
+    | '/snippy/embed/$snippetId'
+    | '/snippy/profile/$username'
+    | '/snippy/raw/$'
+    | '/snippy/s/$snippetId'
+    | '/snippy/s/$snippetId/edit'
+    | '/snippy/s/$snippetId/history'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -115,25 +295,61 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/media/$'
     | '/project/$projectId'
+    | '/snippy/admin'
+    | '/snippy/collections'
+    | '/snippy/dashboard'
+    | '/snippy/developer'
+    | '/snippy/explore'
+    | '/snippy/login'
+    | '/snippy/new'
+    | '/snippy/register'
+    | '/snippy/settings'
     | '/blog'
     | '/project'
+    | '/snippy'
+    | '/snippy/collections/$collectionId'
+    | '/snippy/embed/$snippetId'
+    | '/snippy/profile/$username'
+    | '/snippy/raw/$'
+    | '/snippy/s/$snippetId'
+    | '/snippy/s/$snippetId/edit'
+    | '/snippy/s/$snippetId/history'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/snippy'
     | '/_authenticated/admin'
     | '/blog/$slug'
     | '/media/$'
     | '/project/$projectId'
+    | '/snippy/admin'
+    | '/snippy/collections'
+    | '/snippy/dashboard'
+    | '/snippy/developer'
+    | '/snippy/explore'
+    | '/snippy/login'
+    | '/snippy/new'
+    | '/snippy/register'
+    | '/snippy/settings'
     | '/blog/'
     | '/project/'
+    | '/snippy/'
+    | '/snippy/collections_/$collectionId'
+    | '/snippy/embed/$snippetId'
+    | '/snippy/profile/$username'
+    | '/snippy/raw/$'
+    | '/snippy/s/$snippetId'
+    | '/snippy/s/$snippetId_/edit'
+    | '/snippy/s/$snippetId_/history'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  SnippyRoute: typeof SnippyRouteWithChildren
   BlogSlugRoute: typeof BlogSlugRoute
   MediaSplatRoute: typeof MediaSplatRoute
   ProjectProjectIdRoute: typeof ProjectProjectIdRoute
@@ -162,6 +378,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/snippy': {
+      id: '/snippy'
+      path: '/snippy'
+      fullPath: '/snippy'
+      preLoaderRoute: typeof SnippyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -206,6 +429,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/snippy/': {
+      id: '/snippy/'
+      path: '/'
+      fullPath: '/snippy/'
+      preLoaderRoute: typeof SnippyIndexRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/admin': {
+      id: '/snippy/admin'
+      path: '/admin'
+      fullPath: '/snippy/admin'
+      preLoaderRoute: typeof SnippyAdminRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/collections': {
+      id: '/snippy/collections'
+      path: '/collections'
+      fullPath: '/snippy/collections'
+      preLoaderRoute: typeof SnippyCollectionsRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/dashboard': {
+      id: '/snippy/dashboard'
+      path: '/dashboard'
+      fullPath: '/snippy/dashboard'
+      preLoaderRoute: typeof SnippyDashboardRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/developer': {
+      id: '/snippy/developer'
+      path: '/developer'
+      fullPath: '/snippy/developer'
+      preLoaderRoute: typeof SnippyDeveloperRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/explore': {
+      id: '/snippy/explore'
+      path: '/explore'
+      fullPath: '/snippy/explore'
+      preLoaderRoute: typeof SnippyExploreRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/login': {
+      id: '/snippy/login'
+      path: '/login'
+      fullPath: '/snippy/login'
+      preLoaderRoute: typeof SnippyLoginRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/new': {
+      id: '/snippy/new'
+      path: '/new'
+      fullPath: '/snippy/new'
+      preLoaderRoute: typeof SnippyNewRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/register': {
+      id: '/snippy/register'
+      path: '/register'
+      fullPath: '/snippy/register'
+      preLoaderRoute: typeof SnippyRegisterRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/settings': {
+      id: '/snippy/settings'
+      path: '/settings'
+      fullPath: '/snippy/settings'
+      preLoaderRoute: typeof SnippySettingsRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/collections_/$collectionId': {
+      id: '/snippy/collections_/$collectionId'
+      path: '/collections/$collectionId'
+      fullPath: '/snippy/collections/$collectionId'
+      preLoaderRoute: typeof SnippyCollectionsCollectionIdRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/embed/$snippetId': {
+      id: '/snippy/embed/$snippetId'
+      path: '/embed/$snippetId'
+      fullPath: '/snippy/embed/$snippetId'
+      preLoaderRoute: typeof SnippyEmbedSnippetIdRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/profile/$username': {
+      id: '/snippy/profile/$username'
+      path: '/profile/$username'
+      fullPath: '/snippy/profile/$username'
+      preLoaderRoute: typeof SnippyProfileUsernameRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/raw/$': {
+      id: '/snippy/raw/$'
+      path: '/raw/$'
+      fullPath: '/snippy/raw/$'
+      preLoaderRoute: typeof SnippyRawSplatRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/s/$snippetId': {
+      id: '/snippy/s/$snippetId'
+      path: '/s/$snippetId'
+      fullPath: '/snippy/s/$snippetId'
+      preLoaderRoute: typeof SnippySSnippetIdRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/s/$snippetId_/edit': {
+      id: '/snippy/s/$snippetId_/edit'
+      path: '/s/$snippetId/edit'
+      fullPath: '/snippy/s/$snippetId/edit'
+      preLoaderRoute: typeof SnippySSnippetIdEditRouteImport
+      parentRoute: typeof SnippyRoute
+    }
+    '/snippy/s/$snippetId_/history': {
+      id: '/snippy/s/$snippetId_/history'
+      path: '/s/$snippetId/history'
+      fullPath: '/snippy/s/$snippetId/history'
+      preLoaderRoute: typeof SnippySSnippetIdHistoryRouteImport
+      parentRoute: typeof SnippyRoute
+    }
   }
 }
 
@@ -220,10 +562,54 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface SnippyRouteChildren {
+  SnippyAdminRoute: typeof SnippyAdminRoute
+  SnippyCollectionsRoute: typeof SnippyCollectionsRoute
+  SnippyDashboardRoute: typeof SnippyDashboardRoute
+  SnippyDeveloperRoute: typeof SnippyDeveloperRoute
+  SnippyExploreRoute: typeof SnippyExploreRoute
+  SnippyLoginRoute: typeof SnippyLoginRoute
+  SnippyNewRoute: typeof SnippyNewRoute
+  SnippyRegisterRoute: typeof SnippyRegisterRoute
+  SnippySettingsRoute: typeof SnippySettingsRoute
+  SnippyIndexRoute: typeof SnippyIndexRoute
+  SnippyCollectionsCollectionIdRoute: typeof SnippyCollectionsCollectionIdRoute
+  SnippyEmbedSnippetIdRoute: typeof SnippyEmbedSnippetIdRoute
+  SnippyProfileUsernameRoute: typeof SnippyProfileUsernameRoute
+  SnippyRawSplatRoute: typeof SnippyRawSplatRoute
+  SnippySSnippetIdRoute: typeof SnippySSnippetIdRoute
+  SnippySSnippetIdEditRoute: typeof SnippySSnippetIdEditRoute
+  SnippySSnippetIdHistoryRoute: typeof SnippySSnippetIdHistoryRoute
+}
+
+const SnippyRouteChildren: SnippyRouteChildren = {
+  SnippyAdminRoute: SnippyAdminRoute,
+  SnippyCollectionsRoute: SnippyCollectionsRoute,
+  SnippyDashboardRoute: SnippyDashboardRoute,
+  SnippyDeveloperRoute: SnippyDeveloperRoute,
+  SnippyExploreRoute: SnippyExploreRoute,
+  SnippyLoginRoute: SnippyLoginRoute,
+  SnippyNewRoute: SnippyNewRoute,
+  SnippyRegisterRoute: SnippyRegisterRoute,
+  SnippySettingsRoute: SnippySettingsRoute,
+  SnippyIndexRoute: SnippyIndexRoute,
+  SnippyCollectionsCollectionIdRoute: SnippyCollectionsCollectionIdRoute,
+  SnippyEmbedSnippetIdRoute: SnippyEmbedSnippetIdRoute,
+  SnippyProfileUsernameRoute: SnippyProfileUsernameRoute,
+  SnippyRawSplatRoute: SnippyRawSplatRoute,
+  SnippySSnippetIdRoute: SnippySSnippetIdRoute,
+  SnippySSnippetIdEditRoute: SnippySSnippetIdEditRoute,
+  SnippySSnippetIdHistoryRoute: SnippySSnippetIdHistoryRoute,
+}
+
+const SnippyRouteWithChildren =
+  SnippyRoute._addFileChildren(SnippyRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  SnippyRoute: SnippyRouteWithChildren,
   BlogSlugRoute: BlogSlugRoute,
   MediaSplatRoute: MediaSplatRoute,
   ProjectProjectIdRoute: ProjectProjectIdRoute,

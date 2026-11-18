@@ -22,6 +22,34 @@
       "when": 1791887607831,
       "tag": "0002_designs_published",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795036720355,
+      "tag": "0003_snippy_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795036814940,
+      "tag": "0004_snippy_secure_writes",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795037114161,
+      "tag": "0005_snippy_file_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795037642044,
+      "tag": "0006_snippy_public_metadata",
+      "breakpoints": true
     }
   ]
 }

@@ -8,6 +8,7 @@ A full-stack developer portfolio with a liquid-glass interface, scroll animation
 ## Contents
 
 - [Features](#features)
+- [Snippy workspace](#snippy-workspace)
 - [Technology and structure](#technology-and-structure)
 - [Local development](#local-development)
 - [Deploy to Render as one service](#deploy-to-render-as-one-service)
@@ -34,6 +35,25 @@ A full-stack developer portfolio with a liquid-glass interface, scroll animation
 Some designs and blog posts are demonstration content, skill percentages are estimates, and the initial CV needs the owner's review.
 
 ## Technology and structure
+
+## Snippy workspace
+
+Snippy is a separate code-sharing experience at `/snippy`. The portfolio homepage, blog, projects and owner-only `/admin` remain separate.
+
+- Email/password accounts with email confirmation, plus configured Google and Lovable sign-in.
+- Dark/light workspace, mobile navigation, command palette and developer profiles.
+- Multi-file Monaco editor, manual saving, debounced autosave, optimistic version checks and durable history/restore.
+- Public, unlisted and private snippets; owner-managed password links with hashed passwords and rate-limited unlock attempts.
+- Copy code, file and ZIP downloads, raw URLs, QR sharing and permission-checked embeds. Submitted code is never executed by the application.
+- Private collections, search, stars, bookmarks, comments, collaborator read/edit permissions and notifications.
+- Public GitHub Gist import and explicit-request AI explanation/formatting with review before applying output.
+- Owner-role moderation at `/snippy/admin`; normal Snippy accounts do not gain portfolio admin rights.
+
+**Verified in the local preview:** authenticated code save/readback, multi-file autosave, public and private access, password unlock/raw access, ZIP export, QR, comments, reactions, collections, version restore, profiles, AI explanation and mobile navigation. OAuth redirects, public Gist imports and a second account’s collaborator flows still require end-to-end checks. Private GitHub imports and isolated code execution are not connected and have no pretend controls.
+
+Snippy uses the managed runtime’s private credentials plus a server-only `SNIPPY_SESSION_SECRET`. AI uses Lovable’s managed Gateway configuration. These are not exposed through the admin UI. External Render hosting must replace the same managed-server dependencies described below before Snippy can work there. Never copy private runtime credentials into browser configuration.
+
+### Technology and structure
 
 | Area | Technology |
 | --- | --- |
@@ -197,7 +217,7 @@ The Google button also uses Lovable's managed sign-in integration. Do not assume
 
 For a fully working independent deployment, migrate to a backend you control and adapt the integration before launch:
 
-1. Export the application schema and content through supported Lovable Cloud export options. This repository currently has no SQL migration history; generated TypeScript types do not recreate a database.
+1. Export the application schema and content through supported Lovable Cloud export options. Snippy migration history is in `drizzle/migrations`; generated TypeScript types alone do not recreate the complete portfolio database.
 2. Recreate tables, constraints, functions, grants, row-level access policies, and owner-role assignment. Keep admin privileges in protected role records, not editable account metadata.
 3. Migrate uploaded files to private storage and preserve or update saved file paths.
 4. Plan account migration separately; do not assume exporting application tables also exports passwords or account sessions.

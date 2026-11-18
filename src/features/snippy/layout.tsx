@@ -1,0 +1,20 @@
+import { Link, Outlet, useNavigate,useLocation } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { Code2, Plus, Search, LayoutDashboard, Compass, Folder, Settings, Terminal, Sun, Moon, Menu, X, ArrowUpRight, LogOut, Command } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { SnippyProvider,useSnippy } from './context';
+import './snippy.css';
+
+export function SnippyLayout(){return <SnippyProvider><Shell /></SnippyProvider>;}
+function Shell(){
+ const {user,theme,toggleTheme}=useSnippy();const [menu,setMenu]=useState(false);const [commands,setCommands]=useState(false);const navigate=useNavigate();const {pathname}=useLocation();
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();setCommands(v=>!v);}if(e.key==='Escape'){setCommands(false);setMenu(false);}};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);},[]);
+ if(pathname.startsWith('/snippy/embed/'))return <div className={`snippy-app snippy-${theme}`}><main className="p-5"><Outlet /></main></div>;
+ return <div className={`snippy-app snippy-${theme}`}>
+  <header className="snippy-top"><Link to="/snippy" className="snippy-brand"><Code2 />snippy<span>®</span></Link><div className="snippy-top-center"><span>WORKSPACE</span><i>/</i><span>Code worth sharing.</span></div><div className="snippy-top-actions"><Button variant="ghost" size="icon" aria-label="Command palette" title="Command palette" onClick={()=>setCommands(true)}><Command /></Button><Button variant="ghost" size="icon" aria-label="Toggle theme" title="Toggle theme" onClick={toggleTheme}>{theme==='dark'?<Sun />:<Moon />}</Button>{user?<Button asChild variant="outline"><Link to="/snippy/new"><Plus />New snippet</Link></Button>:<Button asChild><Link to="/snippy/login">Sign in <ArrowUpRight /></Link></Button>}<Button variant="ghost" size="icon" className="snippy-menu" aria-label={menu?'Close navigation':'Open navigation'} onClick={()=>setMenu(!menu)}>{menu?<X />:<Menu />}</Button></div></header>
+  <aside className={`snippy-sidebar ${menu?'open':''}`}><div className="snippy-workspace-label"><span className="snippy-avatar">{user?.email?.slice(0,1).toUpperCase()??'S'}</span><div><strong>{user?'Personal workspace':'Snippy community'}</strong><small>{user?'Your code, organized.':'Discover. Save. Share.'}</small></div></div><nav onClick={()=>setMenu(false)} aria-label="Snippy navigation"><Link to="/snippy/dashboard"><LayoutDashboard />Overview</Link><Link to="/snippy/explore"><Compass />Explore</Link><Link to="/snippy/new"><Plus />New snippet</Link><Link to="/snippy/collections"><Folder />Collections</Link><div className="snippy-nav-label">WORKSPACE</div><Link to="/snippy/settings"><Settings />Settings</Link><Link to="/snippy/developer"><Terminal />Developer tools</Link></nav><div className="snippy-sidebar-bottom"><Link to="/" className="snippy-portfolio">Darrell’s portfolio <ArrowUpRight size={14} /></Link>{user&&<Button variant="ghost" onClick={async()=>{await supabase.auth.signOut();navigate({to:'/snippy'});}}><LogOut />Sign out</Button>}<span>SNIPPY / EST. 2026</span></div></aside>
+  <div className="snippy-main"><Outlet /></div>
+  {commands&&<div className="snippy-modal-backdrop" onClick={()=>setCommands(false)}><section className="snippy-modal" role="dialog" aria-modal="true" aria-label="Command palette" onClick={e=>e.stopPropagation()}><div className="snippy-dialog-head"><h2><Search size={19} /> Quick actions</h2><Button variant="ghost" size="icon" aria-label="Close commands" onClick={()=>setCommands(false)}><X /></Button></div><nav className="snippy-commands" onClick={()=>setCommands(false)}><Link to="/snippy/new"><Plus />Create snippet</Link><Link to="/snippy/explore"><Compass />Explore snippets</Link><Link to="/snippy/collections"><Folder />Open collections</Link><Link to="/snippy/settings"><Settings />Account settings</Link></nav></section></div>}
+ </div>;
+}

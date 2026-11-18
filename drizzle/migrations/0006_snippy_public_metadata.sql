@@ -1,0 +1,2 @@
+GRANT SELECT(id,title,description,tags,visibility,locked,revision,owner_id,updated_at,created_at,views,copies) ON public.snippy_snippets TO anon;
+CREATE POLICY snippy_public_summary ON public.snippy_snippets FOR SELECT TO anon USING (visibility='public' AND NOT locked);

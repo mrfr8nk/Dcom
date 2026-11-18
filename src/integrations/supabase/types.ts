@@ -173,6 +173,348 @@ export type Database = {
         }
         Relationships: []
       }
+      snippy_collaborators: {
+        Row: {
+          permission: string
+          snippet_id: string
+          user_id: string
+        }
+        Insert: {
+          permission?: string
+          snippet_id: string
+          user_id: string
+        }
+        Update: {
+          permission?: string
+          snippet_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snippy_collaborators_snippet_id_fkey"
+            columns: ["snippet_id"]
+            isOneToOne: false
+            referencedRelation: "snippy_snippets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snippy_collection_items: {
+        Row: {
+          collection_id: string
+          snippet_id: string
+        }
+        Insert: {
+          collection_id: string
+          snippet_id: string
+        }
+        Update: {
+          collection_id?: string
+          snippet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snippy_collection_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "snippy_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "snippy_collection_items_snippet_id_fkey"
+            columns: ["snippet_id"]
+            isOneToOne: false
+            referencedRelation: "snippy_snippets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snippy_collections: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          name: string
+          owner_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          name: string
+          owner_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          name?: string
+          owner_id?: string
+        }
+        Relationships: []
+      }
+      snippy_comments: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          snippet_id: string
+        }
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          snippet_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          snippet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snippy_comments_snippet_id_fkey"
+            columns: ["snippet_id"]
+            isOneToOne: false
+            referencedRelation: "snippy_snippets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snippy_limits: {
+        Row: {
+          attempts: number
+          key: string
+          window_at: string
+        }
+        Insert: {
+          attempts?: number
+          key: string
+          window_at?: string
+        }
+        Update: {
+          attempts?: number
+          key?: string
+          window_at?: string
+        }
+        Relationships: []
+      }
+      snippy_notifications: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          id: string
+          message: string
+          read: boolean
+          snippet_id: string | null
+          user_id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          message: string
+          read?: boolean
+          snippet_id?: string | null
+          user_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          message?: string
+          read?: boolean
+          snippet_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snippy_notifications_snippet_id_fkey"
+            columns: ["snippet_id"]
+            isOneToOne: false
+            referencedRelation: "snippy_snippets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snippy_profiles: {
+        Row: {
+          bio: string
+          created_at: string
+          display_name: string
+          theme: string
+          user_id: string
+          username: string
+        }
+        Insert: {
+          bio?: string
+          created_at?: string
+          display_name?: string
+          theme?: string
+          user_id: string
+          username: string
+        }
+        Update: {
+          bio?: string
+          created_at?: string
+          display_name?: string
+          theme?: string
+          user_id?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      snippy_reactions: {
+        Row: {
+          created_at: string
+          kind: string
+          snippet_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          kind: string
+          snippet_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          kind?: string
+          snippet_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snippy_reactions_snippet_id_fkey"
+            columns: ["snippet_id"]
+            isOneToOne: false
+            referencedRelation: "snippy_snippets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snippy_revisions: {
+        Row: {
+          author_id: string
+          created_at: string
+          description: string
+          files: Json
+          id: string
+          snippet_id: string
+          tags: string[]
+          title: string
+          version: number
+        }
+        Insert: {
+          author_id: string
+          created_at?: string
+          description?: string
+          files: Json
+          id?: string
+          snippet_id: string
+          tags?: string[]
+          title: string
+          version: number
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          description?: string
+          files?: Json
+          id?: string
+          snippet_id?: string
+          tags?: string[]
+          title?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snippy_revisions_snippet_id_fkey"
+            columns: ["snippet_id"]
+            isOneToOne: false
+            referencedRelation: "snippy_snippets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snippy_share_secrets: {
+        Row: {
+          password_hash: string
+          salt: string
+          snippet_id: string
+        }
+        Insert: {
+          password_hash: string
+          salt: string
+          snippet_id: string
+        }
+        Update: {
+          password_hash?: string
+          salt?: string
+          snippet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "snippy_share_secrets_snippet_id_fkey"
+            columns: ["snippet_id"]
+            isOneToOne: true
+            referencedRelation: "snippy_snippets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      snippy_snippets: {
+        Row: {
+          copies: number
+          created_at: string
+          description: string
+          files: Json
+          id: string
+          locked: boolean
+          owner_id: string
+          revision: number
+          tags: string[]
+          title: string
+          updated_at: string
+          views: number
+          visibility: string
+        }
+        Insert: {
+          copies?: number
+          created_at?: string
+          description?: string
+          files?: Json
+          id?: string
+          locked?: boolean
+          owner_id: string
+          revision?: number
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          views?: number
+          visibility?: string
+        }
+        Update: {
+          copies?: number
+          created_at?: string
+          description?: string
+          files?: Json
+          id?: string
+          locked?: boolean
+          owner_id?: string
+          revision?: number
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          views?: number
+          visibility?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -201,6 +543,50 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      snippy_can_access: {
+        Args: { edit_access?: boolean; sid: string }
+        Returns: boolean
+      }
+      snippy_metrics: {
+        Args: { event_kind: string; sid: string }
+        Returns: undefined
+      }
+      snippy_save: {
+        Args: {
+          expected_revision: number
+          new_description: string
+          new_files: Json
+          new_tags: string[]
+          new_title: string
+          new_visibility: string
+          sid: string
+        }
+        Returns: {
+          copies: number
+          created_at: string
+          description: string
+          files: Json
+          id: string
+          locked: boolean
+          owner_id: string
+          revision: number
+          tags: string[]
+          title: string
+          updated_at: string
+          views: number
+          visibility: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "snippy_snippets"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      snippy_take_limit: {
+        Args: { k: string; maximum: number; seconds: number }
         Returns: boolean
       }
     }

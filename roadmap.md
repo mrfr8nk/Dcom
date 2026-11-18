@@ -12,5 +12,11 @@
 - [x] Render blog Markdown and estimated reading times on posts and previews.
 - [x] Review the uploaded Snippy Markdown: separate application brief, not content to publish as a blog post.
 - [x] Prepare the phased Snippy integration plan preserving the portfolio.
-- [ ] Implement Snippy after the user reviews the integration plan (blocked on plan review).
+- [x] Build isolated Snippy layout, accounts and protected data model.
+- [x] Build dashboard, multi-file editor, autosave and durable versions.
+- [x] Build visibility/password sharing, raw files, exports, QR and embeds.
+- [x] Build collections, discovery, profiles, comments, reactions, notifications and collaborators.
+- [x] Build command palette, public Gist import, AI and moderation tools.
+- [x] Verify signed-in save/readback, autosave, sharing/password/raw rules, ZIP, QR, reactions, comments, collections, restore, profiles, AI, mobile and portfolio regressions; document unverified OAuth/Gist/second-user collaboration checks in README.
+- [ ] Optional private GitHub imports and code execution: blocked on an authorized GitHub service connection and verified isolated execution provider; no execution controls shipped.
 - [x] Verify project navigation, Markdown rendering, reading times and admin editing on desktop/mobile.
