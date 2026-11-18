@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -120,6 +121,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const { pathname } = useLocation();
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
@@ -133,7 +135,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <SiteEffects />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div key={router.state.location.pathname} className="route-stage"><Outlet /></div>
+      <div key={pathname} className="route-stage"><Outlet /></div>
       <Toaster />
     </QueryClientProvider>
   );
