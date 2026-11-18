@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { getPost } from '@/lib/content.functions';
+import { MediaImage } from '@/components/media-image';
+import { SiteLoading } from '@/components/site-loading';
 
 const postQuery = (slug: string) => queryOptions({ queryKey: ['post', slug], queryFn: () => getPost({ data: { slug } }) });
 
@@ -38,6 +40,8 @@ export const Route = createFileRoute('/blog/$slug')({
     };
   },
   notFoundComponent: () => <main className="blog-page shell"><h1 className="blog-title">Post not found</h1><Link to="/blog" className="text-link"><ArrowLeft size={14} /> All posts</Link></main>,
+  pendingComponent: () => <SiteLoading view="post" />,
+  pendingMs: 150,
   component: PostPage,
 });
 
@@ -49,9 +53,9 @@ function PostPage() {
   return <main className="blog-page shell post-page">
     <Link to="/blog" className="text-link"><ArrowLeft size={14} /> All posts</Link>
     <div className="eyebrow blog-eyebrow">{post.published_at ? new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'BLOG'}</div>
-    <h1 className="blog-title">{post.title}</h1>
+    <h1 className="blog-title text-load">{post.title}</h1>
     {post.excerpt && <p className="post-lede">{post.excerpt}</p>}
-    {post.cover_url && <img src={post.cover_url} alt="" className="post-cover" />}
-    <article className="post-body">{blocks.map((b, i) => b.startsWith('## ') ? <h2 key={i}>{b.slice(3)}</h2> : <p key={i}>{b}</p>)}</article>
+    {post.cover_url && <MediaImage src={post.cover_url} alt="" className="post-cover" />}
+    <article className="post-body">{blocks.map((b, i) => b.startsWith('## ') ? <h2 key={i} className="reveal">{b.slice(3)}</h2> : <p key={i} className="reveal">{b}</p>)}</article>
   </main>;
 }

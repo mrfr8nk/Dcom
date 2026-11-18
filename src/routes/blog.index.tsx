@@ -2,6 +2,9 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { listPosts } from '@/lib/content.functions';
+import { ArcText } from '@/components/arc-text';
+import { MediaImage } from '@/components/media-image';
+import { SiteLoading } from '@/components/site-loading';
 
 const postsQuery = queryOptions({ queryKey: ['posts'], queryFn: () => listPosts() });
 
@@ -19,6 +22,8 @@ export const Route = createFileRoute('/blog/')({
     links: [{ rel: 'canonical', href: 'https://darrellmucheri.com/blog' }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(postsQuery),
+  pendingComponent: () => <SiteLoading view="blog" />,
+  pendingMs: 150,
   component: BlogIndex,
 });
 
@@ -29,10 +34,10 @@ function BlogIndex() {
   return <main className="blog-page shell">
     <Link to="/" className="text-link"><ArrowLeft size={14} /> Back to portfolio</Link>
     <div className="eyebrow blog-eyebrow">BLOG</div>
-    <h1 className="blog-title">Notes from the build.</h1>
+    <h1 className="blog-title text-load">Notes from <ArcText>the build.</ArcText></h1>
     <p className="text-muted-foreground">Stories, lessons and ideas from the things I make.</p>
-    <div className="blog-grid">{posts.map(p => <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="project-card blog-card">
-      {p.cover_url ? <img src={p.cover_url} alt="" className="blog-cover" loading="lazy" /> : <div className="blog-cover blog-cover-empty">✳</div>}
+    <div className="blog-grid">{posts.map(p => <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="project-card blog-card reveal">
+      {p.cover_url ? <MediaImage src={p.cover_url} alt="" className="blog-cover" loading="lazy" /> : <div className="blog-cover blog-cover-empty">✳</div>}
       <div className="project-copy"><div className="project-topline"><span className="project-category">{formatDate(p.published_at)}</span><ArrowUpRight size={16} /></div><h3>{p.title}</h3><p>{p.excerpt}</p></div>
     </Link>)}</div>
     {!posts.length && <p className="text-muted-foreground blog-empty">No posts yet — check back soon.</p>}

@@ -6,3 +6,5 @@
 - [x] Cancel MongoDB/CDN move (Lovable Cloud back online); add project cover images in admin.
 - [x] Redesign the portfolio using acclaimed developer portfolios as inspiration, with two main colors and one distinctive accent.
 - [x] Verify the redesigned homepage, gallery, blog, contact and navigation on desktop and mobile, including reduced motion.
+- [ ] Upgrade the whole site with refined glass surfaces, arc underlines, transparent background boxes, pointer-follow details, scroll reveals and real shimmer loading states.
+- [ ] Verify public pages, signed-in admin, loading states and desktop/mobile motion, including reduced-motion preferences.

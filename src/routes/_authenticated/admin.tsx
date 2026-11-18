@@ -6,6 +6,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
+import { ArcText } from '@/components/arc-text';
+import { MediaImage } from '@/components/media-image';
+import { ListLoading, SiteLoading } from '@/components/site-loading';
 
 type Tables = Database['public']['Tables'];
 type Design = Tables['designs']['Row'];
@@ -60,16 +63,16 @@ function AdminPage() {
     navigate({ to: '/auth', replace: true });
   }
 
-  if (isAdmin === null) return <main className="admin-page shell"><p className="text-muted-foreground">Loading…</p></main>;
+  if (isAdmin === null) return <SiteLoading view="admin" />;
   if (!isAdmin) return <main className="admin-page shell"><h1>No access</h1><p className="text-muted-foreground">{email} isn’t the site admin.</p><Button variant="glass" onClick={signOut}>Sign out</Button></main>;
 
   return <main className="admin-page shell">
     <header className="admin-head">
-      <div><div className="eyebrow">ADMIN</div><h1>Your portfolio</h1><p className="text-muted-foreground">Signed in as {email}</p></div>
+      <div><div className="eyebrow">ADMIN</div><h1 className="text-load">Your <ArcText>portfolio</ArcText></h1><p className="text-muted-foreground">Signed in as {email}</p></div>
       <div className="admin-head-actions"><Button asChild variant="glass"><Link to="/">View site <ArrowUpRight /></Link></Button><Button variant="glass" onClick={signOut}><LogOut /> Sign out</Button></div>
     </header>
-    <nav className="admin-tabs nav-links">{tabs.map(t => <a key={t} href="#" className={tab === t ? 'active' : ''} onClick={e => { e.preventDefault(); setTab(t); }}>{t}</a>)}</nav>
-    <section className="admin-panel">
+    <nav className="admin-tabs" role="tablist" aria-label="Portfolio content">{tabs.map(t => <Button key={t} type="button" variant="ghost" role="tab" aria-selected={tab === t} aria-controls="admin-panel" id={`admin-tab-${t}`} onClick={() => setTab(t)}>{t}</Button>)}</nav>
+    <section className="admin-panel" key={tab} id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`}>
       {tab === 'CV' && <CvPanel />}
       {tab === 'Designs' && <DesignsPanel />}
       {tab === 'Blog' && <BlogPanel />}
@@ -82,7 +85,8 @@ function AdminPage() {
 function CvPanel() {
   const [url, setUrl] = useState('');
   const [busy, setBusy] = useState(false);
-  useEffect(() => { supabase.from('site_settings').select('value').eq('key', 'resume_url').maybeSingle().then(({ data }) => setUrl(data?.value ?? '')); }, []);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => { supabase.from('site_settings').select('value').eq('key', 'resume_url').maybeSingle().then(({ data }) => { setUrl(data?.value ?? ''); setLoading(false); }); }, []);
   async function onFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
     if (file.type !== 'application/pdf') { toast.error('Please choose a PDF file.'); return; }
@@ -97,7 +101,7 @@ function CvPanel() {
   return <div className="admin-card">
     <h2>CV / résumé</h2>
     <p className="text-muted-foreground">Upload a PDF. Every “Download résumé” button on your site will use it.</p>
-    {url && <a className="text-link" href={url} target="_blank" rel="noreferrer">Current CV <ArrowUpRight size={14} /></a>}
+    {loading ? <ListLoading count={1} /> : url && <a className="text-link" href={url} target="_blank" rel="noreferrer">Current CV <ArrowUpRight size={14} /></a>}
     <label className="upload-drop"><Upload size={18} /> {busy ? 'Uploading…' : 'Choose a new PDF'}<input type="file" accept="application/pdf" onChange={onFile} disabled={busy} hidden /></label>
   </div>;
 }
@@ -107,7 +111,8 @@ function DesignsPanel() {
   const [form, setForm] = useState({ title: '', category: 'Logo', description: '' });
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const load = () => supabase.from('designs').select('*').order('sort_order').order('created_at', { ascending: false }).then(({ data }) => setItems(data ?? []));
+  const [loading, setLoading] = useState(true);
+  const load = () => supabase.from('designs').select('*').order('sort_order').order('created_at', { ascending: false }).then(({ data }) => { setItems(data ?? []); setLoading(false); });
   useEffect(() => { load(); }, []);
   async function add(e: FormEvent) {
     e.preventDefault();
@@ -145,8 +150,8 @@ function DesignsPanel() {
       <label>Image<input type="file" accept="image/*" onChange={e => setFile(e.target.files?.[0] ?? null)} required /></label>
       <Button type="submit" variant="mint" disabled={busy}><Plus /> {busy ? 'Uploading…' : 'Add design'}</Button>
     </form>
-    <div className="admin-thumbs">{items.map(d => <div key={d.id} className="admin-thumb" style={{ opacity: d.published ? 1 : 0.5 }}><img src={d.image_url} alt={d.title} loading="lazy" /><div><strong>{d.title}</strong><small>{d.category} · {d.published ? 'Visible' : 'Hidden'}</small></div><div className="admin-head-actions"><Button variant="glass" size="sm" onClick={() => patch(d, { published: !d.published })}>{d.published ? 'Hide' : 'Show'}</Button><Button variant="glass" size="icon" aria-label={`Edit ${d.title}`} onClick={() => rename(d)}><Pencil /></Button><Button variant="glass" size="icon" aria-label={`Delete ${d.title}`} onClick={() => remove(d.id)}><Trash2 /></Button></div></div>)}</div>
-    {!items.length && <p className="text-muted-foreground">No designs yet — add your first logo or flyer above.</p>}
+    {loading ? <ListLoading /> : <div className="admin-thumbs">{items.map(d => <div key={d.id} className="admin-thumb" style={{ opacity: d.published ? 1 : 0.5 }}><MediaImage src={d.image_url} alt={d.title} loading="lazy" /><div><strong>{d.title}</strong><small>{d.category} · {d.published ? 'Visible' : 'Hidden'}</small></div><div className="admin-head-actions"><Button variant="glass" size="sm" onClick={() => patch(d, { published: !d.published })}>{d.published ? 'Hide' : 'Show'}</Button><Button variant="glass" size="icon" aria-label={`Edit ${d.title}`} onClick={() => rename(d)}><Pencil /></Button><Button variant="glass" size="icon" aria-label={`Delete ${d.title}`} onClick={() => remove(d.id)}><Trash2 /></Button></div></div>)}</div>}
+    {!loading && !items.length && <p className="text-muted-foreground">No designs yet — add your first logo or flyer above.</p>}
   </div>;
 }
 
@@ -157,7 +162,8 @@ function BlogPanel() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [edit, setEdit] = useState<typeof emptyPost | null>(null);
   const [busy, setBusy] = useState(false);
-  const load = () => supabase.from('posts').select('*').order('created_at', { ascending: false }).then(({ data }) => setPosts(data ?? []));
+  const [loading, setLoading] = useState(true);
+  const load = () => supabase.from('posts').select('*').order('created_at', { ascending: false }).then(({ data }) => { setPosts(data ?? []); setLoading(false); });
   useEffect(() => { load(); }, []);
   async function save(e: FormEvent) {
     e.preventDefault(); if (!edit) return;
@@ -184,7 +190,7 @@ function BlogPanel() {
       <label>Link (optional)<input value={edit.slug} placeholder={slugify(edit.title) || 'my-first-post'} onChange={e => setEdit({ ...edit, slug: e.target.value })} maxLength={80} /></label>
       <label>Summary<input value={edit.excerpt} onChange={e => setEdit({ ...edit, excerpt: e.target.value })} maxLength={300} /></label>
       <label>Cover image<input type="file" accept="image/*" onChange={cover} /></label>
-      {edit.cover_url && <img src={edit.cover_url} alt="" className="admin-cover" />}
+      {edit.cover_url && <MediaImage src={edit.cover_url} alt="" className="admin-cover" />}
       <label>Post<textarea rows={14} value={edit.content} onChange={e => setEdit({ ...edit, content: e.target.value })} placeholder={'Write here. Leave a blank line between paragraphs.\nStart a line with ## for a heading.'} /></label>
       <label className="admin-check"><input type="checkbox" checked={edit.published} onChange={e => setEdit({ ...edit, published: e.target.checked })} /> Published (visible on the site)</label>
       <div className="admin-head-actions"><Button type="submit" variant="mint" disabled={busy}>Save</Button><Button type="button" variant="glass" onClick={() => setEdit(null)}>Cancel</Button></div>
@@ -193,8 +199,8 @@ function BlogPanel() {
 
   return <div className="admin-card">
     <div className="admin-row-head"><h2>Blog posts</h2><Button variant="mint" onClick={() => setEdit({ ...emptyPost })}><Plus /> New post</Button></div>
-    <ul className="admin-list">{posts.map(p => <li key={p.id}><div><strong>{p.title}</strong><small>{p.published ? 'Published' : 'Draft'} · /blog/{p.slug}</small></div><div className="admin-head-actions"><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, title: p.title, slug: p.slug, excerpt: p.excerpt, content: p.content, cover_url: p.cover_url, published: p.published })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>
-    {!posts.length && <p className="text-muted-foreground">No posts yet.</p>}
+    {loading ? <ListLoading /> : <ul className="admin-list">{posts.map(p => <li key={p.id}><div><strong>{p.title}</strong><small>{p.published ? 'Published' : 'Draft'} · /blog/{p.slug}</small></div><div className="admin-head-actions"><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, title: p.title, slug: p.slug, excerpt: p.excerpt, content: p.content, cover_url: p.cover_url, published: p.published })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>}
+    {!loading && !posts.length && <p className="text-muted-foreground">No posts yet.</p>}
   </div>;
 }
 
@@ -203,7 +209,8 @@ const emptyProject = { id: '', name: '', category: '', description: '', tags: ''
 function ProjectsPanel() {
   const [items, setItems] = useState<Project[]>([]);
   const [edit, setEdit] = useState<typeof emptyProject | null>(null);
-  const load = () => supabase.from('projects').select('*').order('sort_order').then(({ data }) => setItems(data ?? []));
+  const [loading, setLoading] = useState(true);
+  const load = () => supabase.from('projects').select('*').order('sort_order').then(({ data }) => { setItems(data ?? []); setLoading(false); });
   useEffect(() => { load(); }, []);
   async function save(e: FormEvent) {
     e.preventDefault(); if (!edit) return;
@@ -229,12 +236,12 @@ function ProjectsPanel() {
       <div className="form-row"><label>Card art<select value={edit.visual} onChange={e => setEdit({ ...edit, visual: e.target.value })}><option value="ai">AI</option><option value="school">School</option><option value="bot">Bot</option><option value="ping">Monitoring</option><option value="maths">Maths</option></select></label><label>Order<input type="number" value={edit.sort_order} onChange={e => setEdit({ ...edit, sort_order: Number(e.target.value) })} /></label></div>
       <label>Cover image (optional, replaces card art)<input type="file" accept="image/*" onChange={image} disabled={uploading} /></label>
       {uploading && <p className="text-muted-foreground">Uploading cover…</p>}
-      {edit.image_url && <div className="admin-head-actions"><img src={edit.image_url} alt="" className="admin-cover" /><Button type="button" variant="glass" onClick={() => setEdit({ ...edit, image_url: null })}>Remove cover</Button></div>}
+      {edit.image_url && <div className="admin-head-actions"><MediaImage src={edit.image_url} alt="" className="admin-cover" /><Button type="button" variant="glass" onClick={() => setEdit({ ...edit, image_url: null })}>Remove cover</Button></div>}
       <div className="admin-head-actions"><Button type="submit" variant="mint" disabled={uploading}>Save</Button><Button type="button" variant="glass" onClick={() => setEdit(null)}>Cancel</Button></div>
     </form></div>;
   return <div className="admin-card">
     <div className="admin-row-head"><h2>Projects</h2><Button variant="mint" onClick={() => setEdit({ ...emptyProject })}><Plus /> New project</Button></div>
-    <ul className="admin-list">{items.map(p => <li key={p.id}>{p.image_url && <img src={p.image_url} alt="" className="admin-cover" style={{ width: 64, height: 40, objectFit: 'cover' }} />}<div><strong>{p.name}</strong><small>{p.category}{p.image_url ? ' · Cover image' : ''}</small></div><div className="admin-head-actions"><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, name: p.name, category: p.category, description: p.description, tags: p.tags.join(', '), url: p.url ?? '', repo: p.repo ?? '', visual: p.visual, image_url: p.image_url, sort_order: p.sort_order })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>
+    {loading ? <ListLoading /> : <ul className="admin-list">{items.map(p => <li key={p.id}>{p.image_url && <MediaImage src={p.image_url} alt="" className="admin-cover admin-list-cover" />}<div><strong>{p.name}</strong><small>{p.category}{p.image_url ? ' · Cover image' : ''}</small></div><div className="admin-head-actions"><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, name: p.name, category: p.category, description: p.description, tags: p.tags.join(', '), url: p.url ?? '', repo: p.repo ?? '', visual: p.visual, image_url: p.image_url, sort_order: p.sort_order })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>}
   </div>;
 }
 
@@ -243,7 +250,8 @@ const groups = ['Languages', 'Front end', 'Back end & data', 'Tools & automation
 function SkillsPanel() {
   const [items, setItems] = useState<Skill[]>([]);
   const [draft, setDraft] = useState({ name: '', level: 80, group_title: 'Languages', mark: '' });
-  const load = () => supabase.from('skills').select('*').order('sort_order').then(({ data }) => setItems(data ?? []));
+  const [loading, setLoading] = useState(true);
+  const load = () => supabase.from('skills').select('*').order('sort_order').then(({ data }) => { setItems(data ?? []); setLoading(false); });
   useEffect(() => { load(); }, []);
   async function update(s: Skill, patch: Partial<Skill>) {
     setItems(items.map(i => i.id === s.id ? { ...i, ...patch } : i));
@@ -259,7 +267,7 @@ function SkillsPanel() {
   async function remove(id: string) { if (!confirm('Delete this skill?')) return; await supabase.from('skills').delete().eq('id', id); load(); }
   return <div className="admin-card">
     <h2>Skills</h2>
-    <ul className="admin-list">{items.map(s => <li key={s.id}><div><strong>{s.name}</strong><small>{s.group_title}</small></div><div className="admin-head-actions"><input type="range" min={0} max={100} value={s.level} onChange={e => setItems(items.map(i => i.id === s.id ? { ...i, level: Number(e.target.value) } : i))} onPointerUp={e => update(s, { level: Number((e.target as HTMLInputElement).value) })} onKeyUp={e => update(s, { level: Number((e.target as HTMLInputElement).value) })} aria-label={`${s.name} level`} /><span className="skill-pct">{s.level}%</span><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(s.id)}><Trash2 /></Button></div></li>)}</ul>
+    {loading ? <ListLoading /> : <ul className="admin-list">{items.map(s => <li key={s.id}><div><strong>{s.name}</strong><small>{s.group_title}</small></div><div className="admin-head-actions"><input type="range" min={0} max={100} value={s.level} onChange={e => setItems(items.map(i => i.id === s.id ? { ...i, level: Number(e.target.value) } : i))} onPointerUp={e => update(s, { level: Number((e.target as HTMLInputElement).value) })} onKeyUp={e => update(s, { level: Number((e.target as HTMLInputElement).value) })} aria-label={`${s.name} level`} /><span className="skill-pct">{s.level}%</span><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(s.id)}><Trash2 /></Button></div></li>)}</ul>}
     <form className="contact-form admin-form" onSubmit={add}>
       <div className="form-row"><label>New skill<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} maxLength={60} /></label><label>Group<select value={draft.group_title} onChange={e => setDraft({ ...draft, group_title: e.target.value })}>{groups.map(g => <option key={g}>{g}</option>)}</select></label></div>
       <div className="form-row"><label>Level: {draft.level}%<input type="range" min={0} max={100} value={draft.level} onChange={e => setDraft({ ...draft, level: Number(e.target.value) })} /></label><label>Short badge (2–3 letters)<input value={draft.mark} onChange={e => setDraft({ ...draft, mark: e.target.value })} maxLength={4} /></label></div>

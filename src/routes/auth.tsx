@@ -4,6 +4,8 @@ import { ArrowLeft, LockKeyhole } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable';
+import { ArcText } from '@/components/arc-text';
+import { LoaderCircle } from 'lucide-react';
 
 const OWNER = 'darrelmucheri@gmail.com';
 
@@ -58,7 +60,7 @@ function AuthPage() {
     <div className="auth-card">
       <Link to="/" className="text-link auth-back"><ArrowLeft size={14} /> Back to site</Link>
       <span className="service-icon"><LockKeyhole size={20} /></span>
-      <h1>{mode === 'in' ? 'Admin sign in' : 'Create admin account'}</h1>
+      <h1 className="text-load">{mode === 'in' ? <>Admin <ArcText>sign in</ArcText></> : <>Create <ArcText>admin account</ArcText></>}</h1>
       <p>Manage your CV, designs, blog, projects and skills.</p>
       <Button type="button" variant="glass" className="w-full" onClick={google}>Continue with Google</Button>
       <div className="auth-divider"><span>or</span></div>
@@ -66,11 +68,11 @@ function AuthPage() {
         <label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} required maxLength={255} /></label>
         <label>Password<input type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={8} /></label>
         {msg && <p className="form-status" role="status">{msg}</p>}
-        <Button type="submit" variant="mint" disabled={busy}>{mode === 'in' ? 'Sign in' : 'Create account'}</Button>
+        <Button type="submit" variant="mint" disabled={busy}>{busy && <LoaderCircle className="loading-spinner" />}{mode === 'in' ? 'Sign in' : 'Create account'}</Button>
       </form>
-      <button type="button" className="auth-switch" onClick={() => { setMode(mode === 'in' ? 'up' : 'in'); setMsg(''); }}>
+      <Button type="button" variant="link" className="auth-switch" onClick={() => { setMode(mode === 'in' ? 'up' : 'in'); setMsg(''); }}>
         {mode === 'in' ? 'First time? Create your admin account' : 'Already have an account? Sign in'}
-      </button>
+      </Button>
     </div>
   </main>;
 }
