@@ -5,6 +5,7 @@ import { listPosts } from '@/lib/content.functions';
 import { ArcText } from '@/components/arc-text';
 import { MediaImage } from '@/components/media-image';
 import { SiteLoading } from '@/components/site-loading';
+import { ReadingTime } from '@/components/reading-meta';
 
 const postsQuery = queryOptions({ queryKey: ['posts'], queryFn: () => listPosts() });
 
@@ -38,7 +39,7 @@ function BlogIndex() {
     <p className="text-muted-foreground">Stories, lessons and ideas from the things I make.</p>
     <div className="blog-grid">{posts.map(p => <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="project-card blog-card reveal">
       {p.cover_url ? <MediaImage src={p.cover_url} alt="" className="blog-cover" loading="lazy" /> : <div className="blog-cover blog-cover-empty">✳</div>}
-      <div className="project-copy"><div className="project-topline"><span className="project-category">{formatDate(p.published_at)}</span><ArrowUpRight size={16} /></div><h3>{p.title}</h3><p>{p.excerpt}</p></div>
+      <div className="project-copy"><div className="project-topline"><span className="project-category">{formatDate(p.published_at)}</span><ArrowUpRight size={16} /></div><h3>{p.title}</h3><p>{p.excerpt}</p><ReadingTime minutes={p.readingMinutes} /></div>
     </Link>)}</div>
     {!posts.length && <p className="text-muted-foreground blog-empty">No posts yet — check back soon.</p>}
   </main>;

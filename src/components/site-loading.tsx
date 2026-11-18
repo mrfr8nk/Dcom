@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
-export function SiteLoading({ view = 'portfolio' }: { view?: 'portfolio' | 'blog' | 'post' | 'admin' }) {
+export function SiteLoading({ view = 'portfolio' }: { view?: 'portfolio' | 'blog' | 'post' | 'admin' | 'project' }) {
   return <main className={`site-loading loading-${view} shell`} aria-busy="true" aria-label="Loading page">
     <span className="sr-only" role="status">Loading…</span>
     <div className="loading-top"><Skeleton className="loading-brand" /><Skeleton className="loading-nav" /></div>

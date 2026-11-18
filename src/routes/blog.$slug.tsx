@@ -4,6 +4,9 @@ import { ArrowLeft } from 'lucide-react';
 import { getPost } from '@/lib/content.functions';
 import { MediaImage } from '@/components/media-image';
 import { SiteLoading } from '@/components/site-loading';
+import { MarkdownContent } from '@/components/markdown-content';
+import { ReadingTime } from '@/components/reading-meta';
+import { articleDetails } from '@/lib/article';
 
 const postQuery = (slug: string) => queryOptions({ queryKey: ['post', slug], queryFn: () => getPost({ data: { slug } }) });
 
@@ -49,13 +52,16 @@ function PostPage() {
   const { slug } = Route.useParams();
   const { data: post } = useSuspenseQuery(postQuery(slug));
   if (!post) return null;
-  const blocks = post.content.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+  const details = articleDetails(post.content);
   return <main className="blog-page shell post-page">
     <Link to="/blog" className="text-link"><ArrowLeft size={14} /> All posts</Link>
     <div className="eyebrow blog-eyebrow">{post.published_at ? new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'BLOG'}</div>
     <h1 className="blog-title text-load">{post.title}</h1>
+    <div className="article-meta"><span>Darrell Mucheri</span><ReadingTime minutes={details.minutes} /></div>
     {post.excerpt && <p className="post-lede">{post.excerpt}</p>}
     {post.cover_url && <MediaImage src={post.cover_url} alt="" className="post-cover" />}
-    <article className="post-body">{blocks.map((b, i) => b.startsWith('## ') ? <h2 key={i} className="reveal">{b.slice(3)}</h2> : <p key={i} className="reveal">{b}</p>)}</article>
+    {details.headings.length > 1 && <nav className="article-contents" aria-label="On this page"><div className="eyebrow">ON THIS PAGE</div>{details.headings.map(heading => <a key={heading.id} href={`#${heading.id}`}>{heading.title}</a>)}</nav>}
+    <article className="post-body"><MarkdownContent content={post.content} /></article>
+    <div className="detail-bottom"><Link to="/blog" className="text-link"><ArrowLeft size={14} /> More from the build</Link></div>
   </main>;
 }

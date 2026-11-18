@@ -8,3 +8,9 @@
 - [x] Verify the redesigned homepage, gallery, blog, contact and navigation on desktop and mobile, including reduced motion.
 - [x] Upgrade the whole site with refined glass surfaces, arc underlines, transparent background boxes, pointer-follow details, scroll reveals and real shimmer loading states.
 - [x] Verify public pages, signed-in admin, loading states and desktop/mobile motion, including reduced-motion preferences.
+- [x] Add /project browsing and individual project pages using existing portfolio content and original outgoing links.
+- [x] Render blog Markdown and estimated reading times on posts and previews.
+- [x] Review the uploaded Snippy Markdown: separate application brief, not content to publish as a blog post.
+- [x] Prepare the phased Snippy integration plan preserving the portfolio.
+- [ ] Implement Snippy after the user reviews the integration plan (blocked on plan review).
+- [x] Verify project navigation, Markdown rendering, reading times and admin editing on desktop/mobile.

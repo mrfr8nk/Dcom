@@ -9,6 +9,9 @@ import type { Database } from '@/integrations/supabase/types';
 import { ArcText } from '@/components/arc-text';
 import { MediaImage } from '@/components/media-image';
 import { ListLoading, SiteLoading } from '@/components/site-loading';
+import { MarkdownContent } from '@/components/markdown-content';
+import { ReadingTime } from '@/components/reading-meta';
+import { articleDetails } from '@/lib/article';
 
 type Tables = Database['public']['Tables'];
 type Design = Tables['designs']['Row'];
@@ -164,6 +167,7 @@ function BlogPanel() {
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const load = () => supabase.from('posts').select('*').order('created_at', { ascending: false }).then(({ data }) => { setPosts(data ?? []); setLoading(false); });
+  const [preview, setPreview] = useState(false);
   useEffect(() => { load(); }, []);
   async function save(e: FormEvent) {
     e.preventDefault(); if (!edit) return;
@@ -191,7 +195,8 @@ function BlogPanel() {
       <label>Summary<input value={edit.excerpt} onChange={e => setEdit({ ...edit, excerpt: e.target.value })} maxLength={300} /></label>
       <label>Cover image<input type="file" accept="image/*" onChange={cover} /></label>
       {edit.cover_url && <MediaImage src={edit.cover_url} alt="" className="admin-cover" />}
-      <label>Post<textarea rows={14} value={edit.content} onChange={e => setEdit({ ...edit, content: e.target.value })} placeholder={'Write here. Leave a blank line between paragraphs.\nStart a line with ## for a heading.'} /></label>
+      <div className="editor-mode" role="tablist" aria-label="Post editor"><Button type="button" role="tab" aria-selected={!preview} variant={preview ? 'glass' : 'studio'} onClick={() => setPreview(false)}>Write</Button><Button type="button" role="tab" aria-selected={preview} variant={preview ? 'studio' : 'glass'} onClick={() => setPreview(true)}>Preview</Button><ReadingTime minutes={articleDetails(edit.content).minutes} /></div>
+      {preview ? <div className="markdown-preview"><MarkdownContent content={edit.content} /></div> : <label>Post<textarea rows={14} value={edit.content} onChange={e => setEdit({ ...edit, content: e.target.value })} placeholder={'## A heading\n\nYour story…'} /></label>}
       <label className="admin-check"><input type="checkbox" checked={edit.published} onChange={e => setEdit({ ...edit, published: e.target.checked })} /> Published (visible on the site)</label>
       <div className="admin-head-actions"><Button type="submit" variant="mint" disabled={busy}>Save</Button><Button type="button" variant="glass" onClick={() => setEdit(null)}>Cancel</Button></div>
     </form>
@@ -241,7 +246,7 @@ function ProjectsPanel() {
     </form></div>;
   return <div className="admin-card">
     <div className="admin-row-head"><h2>Projects</h2><Button variant="mint" onClick={() => setEdit({ ...emptyProject })}><Plus /> New project</Button></div>
-    {loading ? <ListLoading /> : <ul className="admin-list">{items.map(p => <li key={p.id}>{p.image_url && <MediaImage src={p.image_url} alt="" className="admin-cover admin-list-cover" />}<div><strong>{p.name}</strong><small>{p.category}{p.image_url ? ' · Cover image' : ''}</small></div><div className="admin-head-actions"><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, name: p.name, category: p.category, description: p.description, tags: p.tags.join(', '), url: p.url ?? '', repo: p.repo ?? '', visual: p.visual, image_url: p.image_url, sort_order: p.sort_order })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>}
+    {loading ? <ListLoading /> : <ul className="admin-list">{items.map(p => <li key={p.id}>{p.image_url && <MediaImage src={p.image_url} alt="" className="admin-cover admin-list-cover" />}<div><strong>{p.name}</strong><small>{p.category}{p.image_url ? ' · Cover image' : ''}</small></div><div className="admin-head-actions"><Button asChild variant="glass" size="icon"><Link to="/project/$projectId" params={{ projectId: p.id }} aria-label={`View ${p.name}`}><ArrowUpRight /></Link></Button><Button variant="glass" size="icon" aria-label="Edit" onClick={() => setEdit({ id: p.id, name: p.name, category: p.category, description: p.description, tags: p.tags.join(', '), url: p.url ?? '', repo: p.repo ?? '', visual: p.visual, image_url: p.image_url, sort_order: p.sort_order })}><Pencil /></Button><Button variant="glass" size="icon" aria-label="Delete" onClick={() => remove(p.id)}><Trash2 /></Button></div></li>)}</ul>}
   </div>;
 }
 

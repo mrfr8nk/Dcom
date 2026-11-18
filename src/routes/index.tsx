@@ -2,12 +2,14 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { getSiteContent } from '@/lib/content.functions';
 import { useEffect, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
-import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Briefcase, Copy, Check, MessageCircle, Activity, Sparkles, GraduationCap, Database, Layers, Palette, PenLine } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, MapPin, Code2, Menu, X, Download, Globe, Bot, Briefcase, Copy, Check, Database, Layers, Palette, PenLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import workspaceArt from '@/assets/developer-workspace.jpg';
 import { ArcText } from '@/components/arc-text';
 import { MediaImage } from '@/components/media-image';
 import { SiteLoading } from '@/components/site-loading';
+import { ProjectCard } from '@/components/project-card';
+import { ReadingTime } from '@/components/reading-meta';
 
 const siteQuery = queryOptions({ queryKey: ['site-content'], queryFn: () => getSiteContent() });
 
@@ -53,18 +55,6 @@ const experience = [
   { when: '2025', role: 'Alumnus', org: 'Ghetto Coders', text: 'Completed a hands-on software development programme.' },
 ];
 
-function ProjectVisual({ type, index }: { type: string; index: number }) {
-  const captions: Record<string, string> = { ai: 'LEARNING, SUPERCHARGED', school: 'A LEGACY, ONLINE', bot: 'CONNECTED BY CODE', ping: 'ALWAYS IN THE LOOP', maths: 'A NEW WAY TO LEARN' };
-  return <div className={`project-visual visual-${type}`} aria-hidden="true">
-    <span className="visual-caption">{captions[type]}</span>
-    {type === 'ai' ? <div className="ai-graphic"><span className="ai-orb"><Sparkles size={26} /></span><div className="ai-lines"><i /><i /><i /></div><div className="ai-card"><small>AI TUTOR</small><strong>Quiz · Notes · Chat</strong></div></div>
-      : type === 'school' ? <div className="school-graphic"><span className="school-badge"><GraduationCap size={26} /></span><div><strong>EST. 1962</strong><small>1,261 STUDENTS · 55 FACULTY</small></div></div>
-      : type === 'bot' ? <div className="bot-graphic"><div className="bot-node"><MessageCircle size={29} /></div><div className="bot-connection" /><div className="otp-node"><small>ONE-TIME PASSWORD</small><strong>• • • • • •</strong></div><div className="bot-connection" /><div className="bot-node"><Code2 size={27} /></div></div>
-      : type === 'ping' ? <div className="ping-graphic"><div className="ping-top"><span>ZERO / PING</span><Activity size={15} /></div><div className="ping-bars">{Array.from({ length: 28 }, (_, i) => <i key={i} />)}</div><div className="ping-bottom"><span>KEEP THINGS RUNNING.</span><span>↗</span></div></div>
-        : <div className="math-graphic"><span>ƒ</span><div><strong>Panorama</strong><small>MATHEMATICS, CONNECTED.</small></div></div>}
-    <span className="visual-number">0{index + 1} / SELECTED WORK</span>
-  </div>;
-}
 
 function Portfolio() {
   const { data: { projects, skills, designs, resume, posts } } = useSuspenseQuery(siteQuery);
@@ -149,8 +139,8 @@ function Portfolio() {
       </section>
       <div className="tech-strip" aria-label="Technologies I work with"><div className="marquee"><div className="marquee-track">{[...ticker, ...ticker].map((item, i) => <span key={i} className="marquee-item"><span className="brand-symbol">✳</span>{item}</span>)}</div></div></div>
       <section id="work" className="section work-section"><div className="shell">
-        <div className="section-heading reveal"><div><div className="eyebrow"><span>01 / SELECTED WORK</span><span>CODE → REAL WORLD</span></div><h2>A few things<br /><ArcText>I’ve built<span className="heading-period">.</span></ArcText></h2></div><a href={`${github}?tab=repositories`} className="text-link" target="_blank" rel="noreferrer">All projects on GitHub <ArrowUpRight size={15} /></a></div>
-        <div className="project-grid">{projects.map((project, i) => <a key={project.id} className="project-card reveal" href={project.url ?? `${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name}`}><div className="project-copy"><div className="project-topline"><span className="project-index">{String(i + 1).padStart(2, '0')}</span><span className="project-category">{project.category}</span><ArrowUpRight size={24} className="project-arrow" /></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><span className="project-open">View project <ArrowUpRight size={15} /></span></div>{project.image_url ? <div className="project-visual"><MediaImage src={project.image_url} alt={`${project.name} cover`} className="project-shot" loading="lazy" /></div> : <ProjectVisual type={project.visual} index={i} />}</a>)}</div>
+        <div className="section-heading reveal"><div><div className="eyebrow"><span>01 / SELECTED WORK</span><span>CODE → REAL WORLD</span></div><h2>A few things<br /><ArcText>I’ve built<span className="heading-period">.</span></ArcText></h2></div><Link to="/project" className="text-link">All projects <ArrowUpRight size={15} /></Link></div>
+        <div className="project-grid">{projects.map((project, i) => <ProjectCard key={project.id} project={project} index={i} />)}</div>
       </div></section>
       <section id="designs" className="section shell">
         <div className="section-heading reveal"><div><div className="eyebrow">02 / VISUAL DESIGN</div><h2>Beyond the <ArcText>browser<span className="text-primary">.</span></ArcText></h2><p>Logos, flyers and brand identities. A different kind of building.</p></div><span className="stack-signature"><PenLine size={16} /> A visual point of view.</span></div>
@@ -176,7 +166,7 @@ function Portfolio() {
       <section id="experience" className="section shell"><div className="section-heading reveal"><div><div className="eyebrow">05 / THE JOURNEY</div><h2>Always <ArcText>building<span className="text-primary">.</span></ArcText></h2><p>A short timeline. The full story is in my résumé.</p></div><Button asChild variant="glass"><a href={resume} download>Download résumé <Download /></a></Button></div><ol className="timeline">{experience.map(item => <li key={item.org} className="timeline-item reveal"><span className="timeline-when">{item.when}</span><div><h3><Briefcase size={15} /> {item.role} <span>· {item.org}</span></h3><p>{item.text}</p></div></li>)}</ol></section>
       <section id="blog" className="section shell">
         <div className="section-heading reveal"><div><div className="eyebrow">06 / FIELD NOTES</div><h2>Notes from <ArcText>the build<span className="text-primary">.</span></ArcText></h2><p>Stories, lessons and ideas from the things I make.</p></div><Link to="/blog" className="text-link">All posts <ArrowUpRight size={15} /></Link></div>
-        {posts.length > 0 ? <div className="blog-grid">{posts.map(p => <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="project-card blog-card reveal">{p.cover_url ? <MediaImage src={p.cover_url} alt="" className="blog-cover" loading="lazy" /> : <div className="blog-cover blog-cover-empty">✳</div>}<div className="project-copy"><div className="project-topline"><span className="project-category">{p.published_at ? new Date(p.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</span><ArrowUpRight size={16} /></div><h3>{p.title}</h3><p>{p.excerpt}</p></div></Link>)}</div> : <div className="design-empty reveal"><PenLine size={22} /><p>First posts coming soon.</p></div>}
+        {posts.length > 0 ? <div className="blog-grid">{posts.map(p => <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="project-card blog-card reveal">{p.cover_url ? <MediaImage src={p.cover_url} alt="" className="blog-cover" loading="lazy" /> : <div className="blog-cover blog-cover-empty">✳</div>}<div className="project-copy"><div className="project-topline"><span className="project-category">{p.published_at ? new Date(p.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</span><ArrowUpRight size={16} /></div><h3>{p.title}</h3><p>{p.excerpt}</p><ReadingTime minutes={p.readingMinutes} /></div></Link>)}</div> : <div className="design-empty reveal"><PenLine size={22} /><p>First posts coming soon.</p></div>}
       </section>
       <section id="about" className="section about-section"><div className="shell about-layout"><div className="about-heading reveal"><div className="eyebrow">07 / THE PERSON BEHIND IT</div><h2>Curiosity is<br />the <ArcText>constant.</ArcText></h2></div><div className="about-copy reveal"><p>I’m Darrell, a full-stack developer based in <strong>Harare, Zimbabwe</strong> and the founder of <a href="https://synapex.co.zw" target="_blank" rel="noreferrer">Synapex Developers</a>. I’m fascinated by the why and how behind things — and even more excited to build what comes next.</p><p>My work is full-stack: complete systems for schools and businesses like <a href="https://stmarys.synapex.co.zw" target="_blank" rel="noreferrer">St. Mary’s High School</a> and <a href="https://fundoai.synapex.co.zw" target="_blank" rel="noreferrer">Fundo AI</a>, WhatsApp automation, and developer tools. Beyond the browser, I’m exploring Android development and machine learning, and helping grow the local tech community.</p><div className="about-facts"><div><strong>Synapex</strong><span>FOUNDER & DEVELOPER</span></div><div><strong>Hack Club</strong><span>CHITUNGWIZA ORGANISER · 2026</span></div><div><strong>Ghetto Coders</strong><span>ALUMNUS · 2025</span></div><div><strong>Always a student</strong><span>LEARNING THE WHY’S & HOW’S</span></div></div></div></div></section>
       <section id="contact" className="contact-section"><div className="shell contact-layout reveal">
@@ -201,7 +191,7 @@ function Portfolio() {
       <div className="shell footer-grid">
         <div className="footer-brand"><a className="wordmark" href="#home" aria-label="Darrell home"><Code2 className="brand-symbol" aria-hidden="true" /> darrell<small>.</small></a><p>Full-stack developer & founder of Synapex Developers — building complete systems, AI products and useful tools from Harare, Zimbabwe.</p><div className="footer-socials"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15} /></a><a href="https://x.com/mrfr4nkofc" target="_blank" rel="noreferrer" aria-label="X"><X size={15} /></a><a href={`mailto:${email}`} aria-label="Email"><Mail size={16} /></a></div></div>
         <nav className="footer-col" aria-label="Footer navigation"><h4>Explore</h4>{['work', 'designs', 'services', 'skills', 'experience', 'blog', 'about', 'contact'].map(s => <a key={s} href={`#${s}`}>{s.charAt(0).toUpperCase() + s.slice(1)}</a>)}</nav>
-        <div className="footer-col"><h4>Resources</h4><a href={resume} download>Download résumé</a><Link to="/blog">Blog</Link><a href={`${github}?tab=repositories`} target="_blank" rel="noreferrer">All projects</a><a href="https://synapex.co.zw" target="_blank" rel="noreferrer">Synapex Developers</a></div>
+        <div className="footer-col"><h4>Resources</h4><a href={resume} download>Download résumé</a><Link to="/blog">Blog</Link><Link to="/project">All projects</Link><a href="https://synapex.co.zw" target="_blank" rel="noreferrer">Synapex Developers</a></div>
         <div className="footer-col"><h4>Get in touch</h4><a href={`mailto:${email}`}>{email}</a><span className="footer-meta"><MapPin size={12} /> Harare, Zimbabwe</span><span className="footer-meta"><span className="status-dot" /> Open to new projects</span></div>
       </div>
       <div className="shell footer-bottom"><span>© 2026 Darrell Mucheri. All rights reserved.</span><span>Made with intent. And a little curiosity. <Link to="/auth" className="admin-link">Admin</Link></span><a className="text-link" href="#home">Back to top <ArrowUpRight size={11} /></a></div>

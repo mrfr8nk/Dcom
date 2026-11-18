@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it('matches the requested /project collection', () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes('/project').at(-1)?.routeId).toBe('/project/');
+  });
+  it('matches an individual project deep link', () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes('/project/00000000-0000-0000-0000-000000000001').at(-1)?.routeId).toBe('/project/$projectId');
+  });
 });

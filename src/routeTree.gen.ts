@@ -16,6 +16,8 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as MediaSplatRouteImport } from './routes/media.$'
+import { Route as ProjectIndexRouteImport } from './routes/project.index'
+import { Route as ProjectProjectIdRouteImport } from './routes/project.$projectId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,6 +53,16 @@ const MediaSplatRoute = MediaSplatRouteImport.update({
   path: '/media/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectIndexRoute = ProjectIndexRouteImport.update({
+  id: '/project/',
+  path: '/project/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectProjectIdRoute = ProjectProjectIdRouteImport.update({
+  id: '/project/$projectId',
+  path: '/project/$projectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -58,7 +70,9 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/media/$': typeof MediaSplatRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
   '/blog/': typeof BlogIndexRoute
+  '/project/': typeof ProjectIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -66,7 +80,9 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/media/$': typeof MediaSplatRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
   '/blog': typeof BlogIndexRoute
+  '/project': typeof ProjectIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -76,13 +92,31 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/media/$': typeof MediaSplatRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
   '/blog/': typeof BlogIndexRoute
+  '/project/': typeof ProjectIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/admin' | '/blog/$slug' | '/media/$' | '/blog/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/blog/$slug'
+    | '/media/$'
+    | '/project/$projectId'
+    | '/blog/'
+    | '/project/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/admin' | '/blog/$slug' | '/media/$' | '/blog'
+  to:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/blog/$slug'
+    | '/media/$'
+    | '/project/$projectId'
+    | '/blog'
+    | '/project'
   id:
     | '__root__'
     | '/'
@@ -91,7 +125,9 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blog/$slug'
     | '/media/$'
+    | '/project/$projectId'
     | '/blog/'
+    | '/project/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -100,7 +136,9 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BlogSlugRoute: typeof BlogSlugRoute
   MediaSplatRoute: typeof MediaSplatRoute
+  ProjectProjectIdRoute: typeof ProjectProjectIdRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ProjectIndexRoute: typeof ProjectIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -154,6 +192,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/project/': {
+      id: '/project/'
+      path: '/project'
+      fullPath: '/project/'
+      preLoaderRoute: typeof ProjectIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/project/$projectId': {
+      id: '/project/$projectId'
+      path: '/project/$projectId'
+      fullPath: '/project/$projectId'
+      preLoaderRoute: typeof ProjectProjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -174,7 +226,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BlogSlugRoute: BlogSlugRoute,
   MediaSplatRoute: MediaSplatRoute,
+  ProjectProjectIdRoute: ProjectProjectIdRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ProjectIndexRoute: ProjectIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
